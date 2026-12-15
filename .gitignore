@@ -32,6 +32,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+/src/generated/prisma/
+/data/portfolio.json
+/data/portfolio.json.*
+/data/.vault-key*
 
 # vercel
 .vercel

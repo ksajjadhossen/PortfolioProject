@@ -4,14 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 
-function Navbar() {
+function Navbar({ resumeUrl }) {
   const [active, setActive] = useState("Home");
   const [isOpen, setIsOpen] = useState(false);
 
-  const CV_DOWNLOAD_URL =
-    "https://drive.google.com/file/d/1MdyUrRiRkumMOOfjzMJ2EWfGdmcoJFzx/view?usp=sharing";
-
-  const navLinks = ["Home", "Projects", "Contact"];
+  const navLinks = ["Home", "Projects", "Roadmap", "Contact"];
 
   const handleScroll = (id) => {
     setActive(id);
@@ -20,10 +17,6 @@ function Navbar() {
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
-  };
-
-  const handleDownloadCV = () => {
-    window.open(CV_DOWNLOAD_URL, "_blank");
   };
 
   return (
@@ -74,12 +67,16 @@ function Navbar() {
 
         {/* --- Right Section --- */}
         <div className="flex items-center gap-4">
-          <button
-            onClick={handleDownloadCV} // এখানে ক্লিক করলে ডাউনলোড হবে
-            className="hidden sm:block bg-white text-black px-7 py-2.5 rounded-full font-bold text-sm hover:bg-gray-200 transition-all shadow-lg"
-          >
-            Download CV
-          </button>
+          {resumeUrl && (
+            <a
+              href={resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:block bg-white text-black px-7 py-2.5 rounded-full font-bold text-sm hover:bg-gray-200 transition-all shadow-lg"
+            >
+              Download CV
+            </a>
+          )}
 
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -108,14 +105,18 @@ function Navbar() {
                 </button>
               </li>
             ))}
-            <li className="pt-4 border-t border-white/5">
-              <button
-                onClick={handleDownloadCV} // মোবাইল মেনুর ডাউনলোড বাটন
-                className="block w-full text-center bg-white text-black py-4 rounded-xl font-bold transition-all active:scale-95"
-              >
-                Download CV
-              </button>
-            </li>
+            {resumeUrl && (
+              <li className="pt-4 border-t border-white/5">
+                <a
+                  href={resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full text-center bg-white text-black py-4 rounded-xl font-bold transition-all active:scale-95"
+                >
+                  Download CV
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       )}

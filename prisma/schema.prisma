@@ -1,0 +1,54 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Journey {
+  id           String   @id @default(cuid())
+  title        String
+  organization String
+  period       String
+  summary      String
+  details      String?
+  credentialId String?
+  verifyUrl    String?
+  tags         String[] @default([])
+  order        Int      @default(0)
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  category    String
+  description String
+  liveUrl     String?
+  githubUrl   String?
+  techStack   String[] @default([])
+  featured    Boolean  @default(false)
+}
+
+model SecretVault {
+  id        String   @id @default("main")
+  pinHash   String
+  goals     Json     @default("[]")
+  updatedAt DateTime @updatedAt
+}
+
+model Profile {
+  id          String  @id @default("main")
+  headline    String
+  statusBadge String
+  resumeUrl   String?
+}
+
+model AccessThrottle {
+  scope    String   @id
+  attempts Int
+  resetAt  DateTime @db.Timestamptz(3)
+}

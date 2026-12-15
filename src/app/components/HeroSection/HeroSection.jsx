@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   FaGithub,
   FaTwitter,
@@ -10,9 +9,8 @@ import {
   FaEnvelope,
 } from "react-icons/fa";
 import { HiOutlineLocationMarker } from "react-icons/hi";
-import ScrollingTicker from "../ScrollingTicker/ScrollingTicker";
 
-const Hero = () => {
+const Hero = ({ profile }) => {
   const username = "ksajjadhossen";
   const handleScroll = (id) => {
     const element = document.getElementById(id);
@@ -37,7 +35,7 @@ const Hero = () => {
             <div className="flex items-center gap-2 bg-white/5 border border-white/10 w-fit px-3 py-1 rounded-full">
               <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
               <span className="text-gray-300 text-[10px] font-medium uppercase tracking-widest">
-                Available for Work
+                {profile.statusBadge}
               </span>
             </div>
 
@@ -46,7 +44,7 @@ const Hero = () => {
                 Hi, I'm <span className="text-white">Sajjad</span>
               </h1>
               <h2 className="text-lg lg:text-xl text-gray-400 font-medium">
-                Software Developer
+                {profile.headline}
               </h2>
               <p className="text-gray-500 text-sm lg:text-base max-w-[320px] lg:max-w-md leading-relaxed">
                 I craft beautiful, high-performance web applications using
