@@ -63,7 +63,7 @@ function UnlockForm({ close }: { close: () => void }) {
   );
 }
 
-export default function FutureVault() {
+export default function FutureVault({ heading, intro, button }: { heading: string; intro: string; button: string }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const restoreFocus = useRef(false);
@@ -83,17 +83,17 @@ export default function FutureVault() {
   return (
     <section id="Roadmap" aria-labelledby="vault-heading" className="px-6 py-16 sm:py-20">
       <div className="mx-auto max-w-3xl space-y-5 rounded-2xl border border-white/10 bg-neutral-900 p-6 sm:p-9">
-        <h2 id="vault-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">Future Goals Vault</h2>
+        <h2 id="vault-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">{heading}</h2>
         {open ? <UnlockForm close={close} /> : (
           <>
-            <p className="text-sm text-neutral-400">Enter the PIN to view the private roadmap.</p>
+            {intro && <p className="text-sm text-neutral-400">{intro}</p>}
             <div aria-hidden="true" className="space-y-3 rounded-xl border border-white/5 bg-neutral-950/50 px-5 py-4">
               <div className="h-2 max-w-60 rounded-full bg-white/20 blur-[3px]" />
               <div className="h-2 max-w-44 rounded-full bg-white/15 blur-[3px]" />
               <div className="h-2 max-w-52 rounded-full bg-white/10 blur-[3px]" />
             </div>
             <button ref={trigger} type="button" onClick={() => setOpen(true)} className={buttonClass}>
-              Unlock Roadmap
+              {button}
             </button>
           </>
         )}

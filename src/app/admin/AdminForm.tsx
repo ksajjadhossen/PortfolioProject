@@ -17,7 +17,9 @@ export function AdminForm({ action, label, children, resetOnSuccess = false, dan
   const form = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (resetOnSuccess && state?.ok) form.current?.reset();
+    if (!state?.ok) return;
+    if (resetOnSuccess) form.current?.reset();
+    else form.current?.querySelectorAll<HTMLInputElement>('input[type="file"]').forEach((input) => { input.value = ""; });
   }, [resetOnSuccess, state]);
 
   function submit(event: FormEvent<HTMLFormElement>) {

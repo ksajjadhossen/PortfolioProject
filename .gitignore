@@ -37,6 +37,9 @@ yarn-error.log*
 /data/portfolio.json
 /data/portfolio.json.*
 /data/.vault-key*
+/data/inquiries.json
+/data/inquiries.json.*
+/data/media/
 
 # vercel
 .vercel

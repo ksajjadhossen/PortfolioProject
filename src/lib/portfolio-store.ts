@@ -2,6 +2,8 @@ import "server-only";
 import { join } from "node:path";
 import { localDataDirectory, readLocalFile, replaceLocalFile, withLocalFileLock } from "./local-files";
 import { defaultJourney, defaultProfile, defaultProjects } from "./portfolio-defaults.mjs";
+import type { EngineeringNote } from "./engineering-notes";
+import type { Highlight, HomeSection, Service, SiteOverrides } from "./site-settings";
 
 export type Journey = {
   id: string;
@@ -25,6 +27,9 @@ export type Project = {
   githubUrl: string | null;
   techStack: string[];
   featured: boolean;
+  image?: string;
+  tone?: "lavender" | "peach" | "mint";
+  highlights?: string[];
 };
 
 export type Profile = {
@@ -49,6 +54,11 @@ export type PortfolioData = {
   profile: Profile;
   secretVault: SecretVault | null;
   accessThrottle: Partial<Record<AttemptScope, { attempts: number; resetAt: number }>>;
+  site?: SiteOverrides;
+  homeOrder?: HomeSection[];
+  highlights?: Highlight[];
+  services?: Service[];
+  notes?: EngineeringNote[];
 };
 
 const path = join(localDataDirectory, "portfolio.json");

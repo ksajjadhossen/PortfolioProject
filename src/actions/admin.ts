@@ -7,6 +7,12 @@ import { releaseAttempt, reserveAttempt } from "@/lib/access-throttle";
 import { clearAdminSession, getAdminSecret, hasAdminSession, matchesAdminSecret, setAdminSession } from "@/lib/admin-session";
 import { FormError, readList, readText, readUrl } from "@/lib/form-validation";
 import { updatePortfolio } from "@/lib/portfolio-store";
+import type { Project } from "@/lib/portfolio-store";
+import { notes as defaultNotes } from "@/lib/engineering-notes";
+import { coverTones } from "@/lib/site-content";
+import { readImageLink, readSiteLink, withSiteImages } from "@/lib/site-media";
+import { defaultHomeOrder, defaultServices, homeSections, serviceIcons, siteGroups } from "@/lib/site-settings";
+import type { Highlight, Service, SiteField, SiteGroup } from "@/lib/site-settings";
 import { createDefaultVault, decryptGoals, emptyVault, encryptGoals, hasVaultKey, hashPin } from "@/lib/vault";
 
 export type AdminResult = { ok: boolean; message: string } | null;
@@ -48,8 +54,8 @@ async function mutate(work: () => Promise<unknown>, message: string, publicConte
     return { ok: false, message: error instanceof FormError ? error.message : "The change could not be saved. Refresh and try again." };
   }
 
-  revalidatePath("/admin");
-  if (publicContent) revalidatePath("/");
+  if (publicContent) revalidatePath("/", "layout");
+  else revalidatePath("/admin");
   return { ok: true, message };
 }
 
@@ -92,7 +98,10 @@ export async function deleteJourney(id: string, _previous: AdminResult, _form: F
 
 export async function saveProject(id: string | null, _previous: AdminResult, form: FormData) {
   return mutate(async () => {
-    const data = {
+    const submittedTone = readText(form, "tone", "Cover tone", 20);
+    const tone = coverTones.find((choice) => choice === submittedTone);
+    if (submittedTone && !tone) throw new FormError("Choose a cover tone.");
+    const data: Project = {
       id: id ?? randomUUID(),
       title: readText(form, "title", "Title", 160, true),
       category: readText(form, "category", "Category", 100, true),
@@ -101,9 +110,15 @@ export async function saveProject(id: string | null, _previous: AdminResult, for
       githubUrl: readUrl(form, "githubUrl", "GitHub URL"),
       techStack: readList(form, "techStack", "Tech stack"),
       featured: form.get("featured") === "on",
+      ...(form.has("image") ? { image: readImageLink(form, "image", "Project cover") } : {}),
+      ...(tone ? { tone } : {}),
+      ...(form.has("highlights") ? { highlights: readText(form, "highlights", "Project highlights", 3000).split(/\r?\n/).map((line) => line.trim()).filter(Boolean) } : {}),
     };
 
-    await updatePortfolio(({ projects }) => saveRecord(projects, data, id));
+    await withSiteImages(form, ["image"], (images) => updatePortfolio(({ projects }) => {
+      const previous = id ? projects[recordIndex(projects, id)] : undefined;
+      saveRecord(projects, { ...previous, ...data, ...images }, id);
+    }));
   }, id ? "Project saved." : "Project added.", true);
 }
 
@@ -155,4 +170,113 @@ export async function saveVaultPin(_previous: AdminResult, form: FormData) {
       content.secretVault = { ...vault, pinHash, updatedAt: new Date().toISOString() };
     });
   }, "Vault PIN changed.");
+}
+
+function readSiteField(form: FormData, name: string, field: SiteField) {
+  if (field.kind === "image") return readImageLink(form, name, field.label);
+  if (field.kind === "link") return readSiteLink(form, name, field.label);
+  if (field.kind === "url") return readUrl(form, name, field.label) ?? "";
+
+  const value = readText(form, name, field.label, field.max ?? 160, !field.optional);
+  if (value && field.kind === "email" && !/^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(value)) throw new FormError("Enter a valid public email address.");
+  if (value && field.kind === "phone" && !/^\+?[0-9(). -]+$/.test(value)) throw new FormError("Enter a valid public phone number.");
+  if (field.kind === "select" && !field.options?.includes(value)) throw new FormError(`Choose a valid ${field.label.toLowerCase()}.`);
+  return value;
+}
+
+export async function saveSiteGroup(group: SiteGroup, _previous: AdminResult, form: FormData) {
+  return mutate(async () => {
+    if (!Object.hasOwn(siteGroups, group)) throw new FormError("Unknown settings group.");
+    const fields: Record<string, SiteField> = siteGroups[group].fields;
+    const entries = Object.entries(fields);
+    const settings = Object.fromEntries(entries.map(([name, field]) => [name, readSiteField(form, name, field)]));
+    const imageFields = entries.filter(([, field]) => field.kind === "image").map(([name]) => name);
+
+    await withSiteImages(form, imageFields, (images) => updatePortfolio((data) => {
+      data.site = { ...data.site, [group]: { ...settings, ...images } };
+    }));
+  }, "Website settings saved.", true);
+}
+
+export async function saveHomeDisplay(_previous: AdminResult, form: FormData) {
+  return mutate(async () => {
+    const order = defaultHomeOrder.filter((section) => form.get(section) === "on").map((section) => {
+      const rank = Number(readText(form, `${section}Rank`, `${homeSections[section]} position`, 2, true));
+      if (!Number.isInteger(rank) || rank < 1 || rank > defaultHomeOrder.length) throw new FormError("Choose a section position from 1 to 6.");
+      return { section, rank };
+    });
+    const highlights: Highlight[] = [0, 1, 2, 3].flatMap((index) => {
+      const value = readText(form, `highlightValue${index}`, "Highlight value", 60);
+      if (!value) return [];
+      const label = readText(form, `highlightLabel${index}`, "Highlight label", 75, true);
+      const detail = readText(form, `highlightDetail${index}`, "Highlight caption", 120);
+      return [{ value, label, detail }];
+    });
+
+    await updatePortfolio((data) => {
+      data.homeOrder = order.sort((a, b) => a.rank - b.rank).map(({ section }) => section);
+      data.highlights = highlights;
+    });
+  }, "Homepage layout saved.", true);
+}
+
+export async function saveService(id: string | null, _previous: AdminResult, form: FormData) {
+  return mutate(async () => {
+    const icon = serviceIcons.find((option) => option === form.get("icon"));
+    if (!icon) throw new FormError("Choose a service icon.");
+    const item: Service = {
+      id: id ?? randomUUID(),
+      title: readText(form, "title", "Service title", 100, true),
+      detail: readText(form, "detail", "Service description", 600, true),
+      icon,
+    };
+    await updatePortfolio((data) => saveRecord(data.services ??= structuredClone(defaultServices), item, id));
+  }, "Service saved.", true);
+}
+
+export async function deleteService(id: string, _previous: AdminResult, _form: FormData) {
+  return mutate(() => updatePortfolio((data) => {
+    const services = data.services ??= structuredClone(defaultServices);
+    services.splice(recordIndex(services, id), 1);
+  }), "Service deleted.", true);
+}
+
+export async function saveNote(previousSlug: string | null, _previous: AdminResult, form: FormData) {
+  return mutate(async () => {
+    const slug = readText(form, "slug", "Page slug", 100, true);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new FormError("Use lowercase letters, numbers, and hyphens for the page slug.");
+    const body = readText(form, "body", "Article", 16000, true).replace(/\r\n/g, "\n");
+    const sections = body.split(/(?=^# )/m).map((block) => {
+      if (!block.startsWith("# ")) return { heading: "", text: block.trim() };
+      const [heading, ...text] = block.split("\n");
+      return { heading: heading.slice(2).trim(), text: text.join("\n").trim() };
+    });
+    if (sections.some(({ heading, text }) => heading.length > 160 || !text)) throw new FormError("Provide text for each article section and keep headings under 161 characters.");
+    const note = {
+      slug,
+      title: readText(form, "title", "Note title", 150, true),
+      topic: readText(form, "topic", "Topic", 80, true),
+      description: readText(form, "description", "Summary", 500, true),
+      sections,
+    };
+    await updatePortfolio((data) => {
+      const notes = data.notes ??= structuredClone(defaultNotes);
+      if (notes.some((item) => item.slug === slug && item.slug !== previousSlug)) throw new FormError("A note already uses that page slug.");
+      if (previousSlug === null) notes.push(note);
+      else {
+        const index = notes.findIndex((item) => item.slug === previousSlug);
+        if (index < 0) throw new FormError("This note no longer exists.");
+        notes[index] = note;
+      }
+    });
+  }, "Note saved.", true);
+}
+
+export async function deleteNote(slug: string, _previous: AdminResult, _form: FormData) {
+  return mutate(() => updatePortfolio((data) => {
+    const notes = data.notes ??= structuredClone(defaultNotes);
+    const index = notes.findIndex((item) => item.slug === slug);
+    if (index < 0) throw new FormError("This note no longer exists.");
+    notes.splice(index, 1);
+  }), "Note deleted.", true);
 }

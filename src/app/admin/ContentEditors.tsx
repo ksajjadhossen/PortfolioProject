@@ -1,29 +1,10 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { deleteJourney, deleteProject, saveGoals, saveJourney, saveProfile, saveProject, saveVaultPin } from "@/actions/admin";
 import type { Journey, Profile, Project } from "@/lib/portfolio-store";
+import { coverTones, mediaFor } from "@/lib/site-content";
 import { AdminForm } from "./AdminForm";
 import type { AdminAction } from "./AdminForm";
-
-const inputClass = "w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-base text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-const fieldClass = "grid gap-1.5 text-sm font-medium text-neutral-200";
-
-export function Field({ label, ...props }: ComponentPropsWithoutRef<"input"> & { label: string }) {
-  return (
-    <label className={fieldClass}>
-      {label}
-      <input className={inputClass} {...props} />
-    </label>
-  );
-}
-
-function Area({ label, ...props }: ComponentPropsWithoutRef<"textarea"> & { label: string }) {
-  return (
-    <label className={fieldClass}>
-      {label}
-      <textarea className={`${inputClass} resize-y`} {...props} />
-    </label>
-  );
-}
+import { Area, Field, ImageField, SelectField } from "./EditFields";
 
 export function Panel({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -34,7 +15,7 @@ export function Panel({ id, title, children }: { id: string; title: string; chil
   );
 }
 
-function RecordEditor({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
+export function RecordEditor({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
   return (
     <details className="rounded-lg border border-white/10 bg-neutral-950/40">
       <summary className="cursor-pointer p-3 text-sm font-semibold text-white">
@@ -46,7 +27,7 @@ function RecordEditor({ title, description, children }: { title: string; descrip
   );
 }
 
-function DeleteRecord({ action, label }: { action: AdminAction; label: string }) {
+export function DeleteRecord({ action, label }: { action: AdminAction; label: string }) {
   return (
     <details className="border-t border-white/10 pt-3">
       <summary className="cursor-pointer text-sm text-red-300">{label}</summary>
@@ -93,6 +74,7 @@ export function JourneyEditor({ entries }: { entries: Journey[] }) {
 }
 
 function ProjectForm({ project }: { project?: Project }) {
+  const cover = mediaFor(project);
   return (
     <AdminForm action={saveProject.bind(null, project?.id ?? null)} label={project ? "Save project" : "Add project"} resetOnSuccess={!project}>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -103,6 +85,9 @@ function ProjectForm({ project }: { project?: Project }) {
       </div>
       <Area label="Description" name="description" defaultValue={project?.description} maxLength={5000} rows={3} required />
       <Field label="Tech stack (comma separated)" name="techStack" defaultValue={project?.techStack.join(", ")} maxLength={2000} />
+      <ImageField label="Project cover" name="image" value={cover.image} />
+      <SelectField label="Cover tone" name="tone" options={coverTones} defaultValue={cover.tone} />
+      <Area label="Case study highlights (one per line)" name="highlights" defaultValue={cover.highlights.join("\n")} maxLength={3000} rows={3} />
       <label className="flex min-h-9 items-center gap-2 text-sm text-neutral-200">
         <input type="checkbox" name="featured" defaultChecked={project?.featured} className="size-4 accent-white" />
         Featured project

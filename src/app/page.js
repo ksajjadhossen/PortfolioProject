@@ -1,41 +1,37 @@
+import Link from "next/link";
+import { Fragment } from "react";
+import { ArrowUpRight } from "lucide-react";
 import FutureVault from "@/components/FutureVault";
+import { ContactSection, JourneySection, PortfolioHero, Services } from "@/components/site/HomeSections";
+import { NoteList } from "@/components/site/NoteList";
+import { ProjectShowcase } from "@/components/site/ProjectShowcase";
+import { SiteFrame } from "@/components/site/SiteFrame";
 import { getPortfolioContent } from "@/lib/portfolio";
-import Navbar from "./components/shared/NavBar/Navbar";
-import Footer from "./components/shared/Footer/Footer";
-import Hero from "./components/HeroSection/HeroSection";
-import ScrollingTicker from "./components/ScrollingTicker/ScrollingTicker";
-import Skills from "./components/Skills/Skills";
-import Journey from "./components/Journey/Journey";
-import Portfolio from "./components/Portfolio/Portfolio";
-import Contact from "./components/Contact/Contact";
 
 export default async function Home() {
-  const { journey, projects, profile } = await getPortfolioContent();
+  const { journey, projects, profile, site, homeOrder, highlights, services, notes } = await getPortfolioContent();
+  const headings = site.sections;
+  const sections = {
+    work: <ProjectShowcase projects={projects} heading={headings.workHeading} archiveLabel={headings.workLink} />,
+    services: <Services services={services} site={site} contactVisible={homeOrder.includes("contact")} />,
+    journey: <JourneySection entries={journey} headings={headings} />,
+    notes: <section id="Blogs" className="site-notes-band site-section" aria-labelledby="notes-heading">
+        <div className="site-container">
+          <div className="site-section-head">
+            <h2 id="notes-heading" className="site-heading">{headings.notesHeading}</h2>
+            <Link href="/notes" className="site-text-link">{headings.notesLink} <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          </div>
+          <NoteList notes={notes.slice(0, 2)} />
+        </div>
+      </section>,
+    vault: <div className="site-vault-area"><FutureVault heading={headings.vaultHeading} intro={headings.vaultIntro} button={headings.vaultButton} /></div>,
+    contact: <ContactSection site={site} />,
+  };
 
   return (
-    <>
-      <Navbar resumeUrl={profile.resumeUrl} />
-      <main className="scroll-smooth">
-        <div id="Home">
-          <Hero profile={profile} />
-        </div>
-        <ScrollingTicker />
-        <div id="Skills">
-          <Skills />
-        </div>
-        <div id="Education">
-          <Journey entries={journey} />
-        </div>
-        <div id="Projects">
-          <Portfolio projects={projects} />
-        </div>
-        <FutureVault />
-        <div id="Blogs"></div>
-        <div id="Contact">
-          <Contact />
-        </div>
-      </main>
-      <Footer />
-    </>
+    <SiteFrame site={site} order={homeOrder}>
+      <PortfolioHero profile={profile} site={site} highlights={highlights} order={homeOrder} />
+      {homeOrder.map((section) => <Fragment key={section}>{sections[section]}</Fragment>)}
+    </SiteFrame>
   );
 }

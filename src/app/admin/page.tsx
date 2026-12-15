@@ -3,12 +3,16 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { signIn, signOut } from "@/actions/admin";
 import { getAdminSecret, hasAdminSession } from "@/lib/admin-session";
+import { readInquiries } from "@/lib/inquiries";
 import { getPublicPortfolio } from "@/lib/portfolio";
 import { readPortfolio } from "@/lib/portfolio-store";
 import type { SecretVault } from "@/lib/portfolio-store";
 import { decryptGoals, hasVaultKey } from "@/lib/vault";
 import { AdminForm } from "./AdminForm";
-import { Field, JourneyEditor, ProfileEditor, ProjectsEditor, VaultEditor } from "./ContentEditors";
+import { JourneyEditor, ProfileEditor, ProjectsEditor, VaultEditor } from "./ContentEditors";
+import { Field } from "./EditFields";
+import { InquiryInbox } from "./InquiryInbox";
+import { HomeDisplayEditor, NotesEditor, ServicesEditor, SiteSettingsEditor } from "./SiteEditors";
 
 export const metadata: Metadata = {
   title: "Portfolio Admin",
@@ -48,7 +52,7 @@ export default async function AdminPage() {
     );
   }
 
-  const stored = await readPortfolio().catch(() => null);
+  const [stored, inquiries] = await Promise.all([readPortfolio().catch(() => null), readInquiries().catch(() => null)]);
   const content = stored && getPublicPortfolio(stored);
   const vault = stored && await getVaultEditorData(stored.secretVault);
 
@@ -67,19 +71,29 @@ export default async function AdminPage() {
       {content && vault ? (
         <>
           <nav aria-label="Admin sections" className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-neutral-300">
+            <a href="#website" className="hover:text-white">Website settings</a>
+            <a href="#home-layout" className="hover:text-white">Homepage layout</a>
             <a href="#journey" className="hover:text-white">Journey</a>
             <a href="#projects" className="hover:text-white">Projects</a>
             <a href="#profile" className="hover:text-white">Profile</a>
+            <a href="#services-editor" className="hover:text-white">Services</a>
+            <a href="#notes-editor" className="hover:text-white">Notes</a>
             <a href="#vault" className="hover:text-white">Future goals vault</a>
+            <a href="#inquiries" className="hover:text-white">Contact inbox</a>
           </nav>
           <div className="grid items-start gap-5 lg:grid-cols-2">
+            <SiteSettingsEditor site={content.site} />
+            <HomeDisplayEditor order={content.homeOrder} highlights={content.highlights} />
+            <ProfileEditor profile={content.profile} />
             <JourneyEditor entries={content.journey} />
             <ProjectsEditor projects={content.projects} />
-            <ProfileEditor profile={content.profile} />
+            <ServicesEditor services={content.services} />
+            <NotesEditor notes={content.notes} />
             <VaultEditor {...vault} />
           </div>
         </>
       ) : <p className="rounded-lg border border-amber-300/20 bg-amber-300/5 p-4 text-sm text-amber-200">Portfolio content could not be loaded. Check data/portfolio.json.</p>}
+      <InquiryInbox inquiries={inquiries} />
     </main>
   );
 }
