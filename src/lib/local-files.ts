@@ -1,10 +1,13 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import lockfile from "proper-lockfile";
 
-export const localDataDirectory = join(process.cwd(), "data");
+const configuredDataDirectory = process.env.PORTFOLIO_DATA_DIR?.trim();
+export const localDataDirectory = configuredDataDirectory
+  ? resolve(/* turbopackIgnore: true */ configuredDataDirectory)
+  : join(process.cwd(), "data");
 
 export async function readLocalFile(path: string) {
   try {

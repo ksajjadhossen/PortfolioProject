@@ -13,17 +13,17 @@ Open [the portfolio](http://localhost:3000) or [the admin dashboard](http://loca
 
 The public site includes a filterable project gallery at `/projects`, individual project pages, and engineering notes at `/notes`. Submissions from the contact form are saved to the **Contact inbox** in `/admin`. Use the inbox reply link to respond from your mail app. Inbox records are stored in the Git-ignored `data/inquiries.json` file.
 
-Use **Website settings** in `/admin` to edit the brand, portrait, navigation, page text, contact details, and theme. **Homepage layout** controls section visibility and order, plus the highlights below the introduction. Services, notes, project covers and case study highlights have dedicated editors. For an actual meeting scheduler, set the homepage's main button destination to your scheduling URL. The default button opens the contact form.
+Use **Website settings** in `/admin` to edit the logo, bio, skills, navigation, contact links, and theme. **Portfolio photo** updates the portrait. **Homepage layout** controls section visibility and order, plus the highlights below the introduction. Use **Projects** to add, edit, or delete projects and choose which ones appear in Selected Work. Services, experience, and notes have dedicated editors. The default main button opens the contact form. Set its destination to a scheduling URL to link it to a calendar.
 
-Uploaded PNG, JPEG, and WebP images up to 2 MB are saved under `data/media`. Include that directory when backing up the portfolio data.
+Image fields preview the current image, a typed URL or a selected file. Uploaded PNG, JPEG, and WebP images up to 2 MB are saved under `data/media`. Include that directory when backing up the portfolio data.
 
-The app creates `data/portfolio.json` from the existing portfolio content on first use. Admin edits, encrypted goals, salted PIN hashes, and authentication attempt counts are saved there. The vault starts with PIN `1234`. Change it in **Future goals vault → Change unlock PIN** before adding private goals.
+The app serves default content until the first write creates `data/portfolio.json`. Admin edits, encrypted goals, salted PIN hashes, and authentication attempt counts are saved there. The vault starts with PIN `1234`. Change it in **Future goals vault → Change unlock PIN** before adding private goals.
 
 In development, the first encrypted goal save creates a random key in `data/.vault-key` if `VAULT_ENCRYPTION_KEY` is unset. Keep that file with your portfolio data so the goals remain readable after a restart. Both files are ignored by Git. An explicit key must be 64 hexadecimal characters. If you later set it for an existing vault, use the same key that originally encrypted the goals.
 
-For a production build, set `ADMIN_SECRET` and `VAULT_ENCRYPTION_KEY` in the environment or `.env` and use a persistent writable `data` directory. The [Prisma schema](prisma/schema.prisma) remains available for a future switch to PostgreSQL.
+For production, set `ADMIN_SECRET` and use a persistent, writable directory on the Next.js host. The default is `data/` in the project. Set `PORTFOLIO_DATA_DIR` to an absolute path to use a mounted volume. Set `VAULT_ENCRYPTION_KEY` to enable the private goals editor. The [Prisma schema](prisma/schema.prisma) remains available for a future switch to PostgreSQL.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The public site self-hosts DM Sans, Syne, and Instrument Serif with [`next/font/local`](https://nextjs.org/docs/app/api-reference/components/font#local-fonts).
 
 ## Learn More
 
@@ -36,6 +36,4 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Persistent admin edits require a long-running Node.js host with a writable volume or a shared storage adapter. A Vercel serverless deployment cannot persist edits and uploads through this filesystem store.

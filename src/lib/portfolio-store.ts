@@ -90,17 +90,7 @@ function serializePortfolio(data: PortfolioData) {
 }
 
 export async function readPortfolio() {
-  const stored = await readStoredPortfolio();
-  if (stored) return stored;
-
-  return withLocalFileLock(path, async () => {
-    const current = await readStoredPortfolio();
-    if (current) return current;
-
-    const data = initialData();
-    await replaceLocalFile(path, serializePortfolio(data));
-    return data;
-  });
+  return (await readStoredPortfolio()) ?? initialData();
 }
 
 export async function updatePortfolio<T>(update: (data: PortfolioData) => T | Promise<T>) {

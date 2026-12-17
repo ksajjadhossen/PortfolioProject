@@ -17,7 +17,7 @@ export function getPublicPortfolio(data: PortfolioData) {
     profile: data.profile,
     site: settingsFor(data.site),
     homeOrder: data.homeOrder ?? defaultHomeOrder,
-    highlights: data.highlights ?? defaultHighlights(data.projects.length),
+    highlights: data.highlights ?? defaultHighlights(),
     services: data.services ?? defaultServices,
     notes: data.notes ?? defaultNotes,
   };

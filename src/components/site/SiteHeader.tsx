@@ -22,7 +22,7 @@ export function SiteHeader({ site, order, initialTheme }: { site: SiteSettings; 
   const contactHref = order.includes("contact") ? "/#Contact" : identity.email ? `mailto:${identity.email}` : "";
   const links = [
     { label: order.includes("journey") ? navigation.about : "", href: "/#Education", page: null },
-    { label: navigation.work, href: "/projects", page: "/projects" },
+    { label: navigation.work, href: pathname === "/" && order.includes("work") ? "/#Projects" : "/projects", page: "/projects" },
     { label: order.includes("services") ? navigation.services : "", href: "/#Services", page: null },
     { label: navigation.notes, href: "/notes", page: "/notes" },
   ].filter(({ label }) => label);
@@ -41,7 +41,7 @@ export function SiteHeader({ site, order, initialTheme }: { site: SiteSettings; 
   }, []);
 
   useEffect(() => {
-    if (CSS.supports("container-type", "scroll-state") || !sentinel.current) return;
+    if (!sentinel.current) return;
     const observer = new IntersectionObserver(([entry]) => {
       setStuck(!entry.isIntersecting && entry.boundingClientRect.bottom <= 12);
     }, { rootMargin: "-12px 0px 0px 0px" });
@@ -62,7 +62,7 @@ export function SiteHeader({ site, order, initialTheme }: { site: SiteSettings; 
 
   return (
     <>
-      <div ref={sentinel} className="site-scroll-sentinel" aria-hidden="true" />
+      <div ref={sentinel} className="site-header-spacer" aria-hidden="true" />
       <header className="site-bar" ref={header} data-stuck={stuck || undefined}>
       <div className="site-container site-nav-row">
         <Link href="/" className="site-brand" aria-label={name} onClick={close} aria-current={pathname === "/" ? "page" : undefined}>
@@ -89,7 +89,7 @@ export function SiteHeader({ site, order, initialTheme }: { site: SiteSettings; 
           <button className="site-theme-toggle" type="button" aria-label="Dark theme" aria-pressed={dark} onClick={toggleTheme}>
             {dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
           </button>
-          {contactHref && navigation.contact && <Link className="site-nav-contact" href={contactHref} onClick={close}>{navigation.contact} <ArrowUpRight size={15} aria-hidden="true" /></Link>}
+          {contactHref && navigation.contact && <Link className="site-nav-contact" href={contactHref} onClick={close}><span className="site-nav-status" aria-hidden="true" />{navigation.contact} <ArrowUpRight size={15} aria-hidden="true" /></Link>}
         </div>
       </div>
       </header>

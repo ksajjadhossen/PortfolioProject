@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { ArrowUpRight } from "lucide-react";
 import FutureVault from "@/components/FutureVault";
-import { ContactSection, JourneySection, PortfolioHero, Services } from "@/components/site/HomeSections";
+import { ContactSection, JourneySection, PortfolioHero, Services, SkillsSection } from "@/components/site/HomeSections";
+import { FeaturedProjects } from "@/components/site/FeaturedProjects";
 import { NoteList } from "@/components/site/NoteList";
 import { ProjectShowcase } from "@/components/site/ProjectShowcase";
 import { SiteFrame } from "@/components/site/SiteFrame";
@@ -12,8 +13,14 @@ export default async function Home() {
   const { journey, projects, profile, site, homeOrder, highlights, services, notes } = await getPortfolioContent();
   const headings = site.sections;
   const sections = {
-    work: <ProjectShowcase projects={projects} heading={headings.workHeading} archiveLabel={headings.workLink} />,
-    services: <Services services={services} site={site} contactVisible={homeOrder.includes("contact")} />,
+    work: <>
+      <ProjectShowcase projects={projects} heading={headings.workHeading} archiveLabel={headings.workLink} />
+      <FeaturedProjects projects={projects} headings={headings} />
+    </>,
+    services: <>
+      <Services services={services} site={site} contactVisible={homeOrder.includes("contact")} />
+      <SkillsSection headings={headings} />
+    </>,
     journey: <JourneySection entries={journey} headings={headings} />,
     notes: <section id="Blogs" className="site-notes-band site-section" aria-labelledby="notes-heading">
         <div className="site-container">

@@ -1,17 +1,30 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { getPortfolioContent } from "@/lib/portfolio";
 import { settingsFor } from "@/lib/site-settings";
 import "./globals.css";
 import "./portfolio.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const dmSans = localFont({
+  src: "./fonts/dm-sans.woff2",
+  variable: "--font-body",
+  weight: "400 700",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const syne = localFont({
+  src: "./fonts/syne.woff2",
+  variable: "--font-display",
+  weight: "400 800",
+  display: "swap",
+});
+
+const instrumentSerif = localFont({
+  src: "./fonts/instrument-serif-italic.woff2",
+  variable: "--font-accent",
+  weight: "400",
+  style: "italic",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const viewport = { colorScheme: "light dark" };
@@ -30,7 +43,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${syne.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#1B1B1B] text-white">
         {children}

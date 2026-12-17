@@ -11,7 +11,7 @@ import type { Project } from "@/lib/portfolio-store";
 import { notes as defaultNotes } from "@/lib/engineering-notes";
 import { coverTones } from "@/lib/site-content";
 import { readImageLink, readSiteLink, withSiteImages } from "@/lib/site-media";
-import { defaultHomeOrder, defaultServices, homeSections, serviceIcons, siteGroups } from "@/lib/site-settings";
+import { defaultServices, editableHomeSections, homeSections, serviceIcons, siteGroups } from "@/lib/site-settings";
 import type { Highlight, Service, SiteField, SiteGroup } from "@/lib/site-settings";
 import { createDefaultVault, decryptGoals, emptyVault, encryptGoals, hasVaultKey, hashPin } from "@/lib/vault";
 
@@ -210,9 +210,9 @@ export async function savePortrait(_previous: AdminResult, form: FormData) {
 
 export async function saveHomeDisplay(_previous: AdminResult, form: FormData) {
   return mutate(async () => {
-    const order = defaultHomeOrder.filter((section) => form.get(section) === "on").map((section) => {
+    const order = editableHomeSections.filter((section) => form.get(section) === "on").map((section) => {
       const rank = Number(readText(form, `${section}Rank`, `${homeSections[section]} position`, 2, true));
-      if (!Number.isInteger(rank) || rank < 1 || rank > defaultHomeOrder.length) throw new FormError("Choose a section position from 1 to 6.");
+      if (!Number.isInteger(rank) || rank < 1 || rank > editableHomeSections.length) throw new FormError(`Choose a section position from 1 to ${editableHomeSections.length}.`);
       return { section, rank };
     });
     const highlights: Highlight[] = [0, 1, 2, 3].flatMap((index) => {
@@ -239,6 +239,8 @@ export async function saveService(id: string | null, _previous: AdminResult, for
       title: readText(form, "title", "Service title", 100, true),
       detail: readText(form, "detail", "Service description", 600, true),
       icon,
+      capabilities: readText(form, "capabilities", "Service capabilities", 1600).split(/\r?\n/).map((line) => line.trim()).filter(Boolean),
+      tools: readList(form, "tools", "Service technologies"),
     };
     await updatePortfolio((data) => saveRecord(data.services ??= structuredClone(defaultServices), item, id));
   }, "Service saved.", true);

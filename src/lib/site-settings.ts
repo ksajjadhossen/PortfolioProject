@@ -11,7 +11,7 @@ export const siteGroups = {
   identity: {
     title: "Brand and contact details",
     fields: {
-      firstName: { label: "First name", initial: "Sajjad", max: 48 },
+      firstName: { label: "Given names", initial: "Khandaker Sajjad", max: 48 },
       lastName: { label: "Last name", initial: "Hossen", max: 48 },
       mark: { label: "Logo initials", initial: "SH", max: 5 },
       logo: { label: "Logo image", initial: "", kind: "image", optional: true },
@@ -21,19 +21,21 @@ export const siteGroups = {
       phone: { label: "Public phone", initial: "+880 1963-678826", kind: "phone", optional: true },
       github: { label: "GitHub URL", initial: "https://github.com/ksajjadhossen", kind: "url", optional: true },
       linkedin: { label: "LinkedIn URL", initial: "https://www.linkedin.com/in/ksajjadhossen/", kind: "url", optional: true },
+      portfolio: { label: "Portfolio URL", initial: "https://ksajjadhossen.vercel.app/", kind: "url", optional: true },
     },
   },
   hero: {
     title: "Homepage introduction",
     fields: {
-      bio: { label: "Introduction", initial: "I build full-stack web applications with reliable APIs, responsive interfaces, and the integrations that connect them.", kind: "area", max: 700 },
-      photoCaption: { label: "Portrait role", initial: "Full-stack developer", optional: true },
+      bio: { label: "Introduction", initial: "I build responsive web applications, APIs, and WordPress sites. I work with React, Next.js, TypeScript, and Node.js, from the first screen to the backend that supports it.", kind: "area", max: 700 },
+      specialty: { label: "Specialty (shown beside the headline)", initial: "Full-Stack Web Developer", optional: true },
+      photoCaption: { label: "Portrait role", initial: "Full-stack web developer", optional: true },
       photoStatus: { label: "Portrait badge", initial: "Open to work", optional: true },
-      primaryLabel: { label: "Main button label", initial: "Request a meeting", optional: true },
+      primaryLabel: { label: "Main button label", initial: "Start a conversation", optional: true },
       primaryLink: { label: "Main button destination", initial: "/#Contact", kind: "link", optional: true },
       resumeLabel: { label: "Résumé button label", initial: "View résumé" },
       stackHeading: { label: "Technology heading", initial: "Core technologies" },
-      stack: { label: "Technologies (comma separated)", initial: "Node.js, TypeScript, Express, MongoDB, Next.js, React", optional: true, max: 500 },
+      stack: { label: "Technologies (comma separated)", initial: "React, Next.js, TypeScript, Node.js, WordPress, Elementor", optional: true, max: 500 },
     },
   },
   navigation: {
@@ -49,14 +51,26 @@ export const siteGroups = {
   sections: {
     title: "Section headings and copy",
     fields: {
-      workHeading: { label: "Homepage projects heading", initial: "Live systems showcase" },
+      workHeading: { label: "Showcase label", initial: "Project showcase" },
       workLink: { label: "Project archive link", initial: "All projects" },
+      featuredLabel: { label: "Featured projects label", initial: "Selected work", optional: true },
+      featuredHeading: { label: "Featured projects heading", initial: "Applications built" },
+      featuredAccent: { label: "Featured projects heading accent", initial: "for everyday use.", optional: true },
+      featuredIntro: { label: "Featured projects introduction", initial: "Explore the interfaces, workflows, and technical decisions behind a few of my projects.", kind: "area", optional: true, max: 600 },
       servicesLabel: { label: "Services label", initial: "Services", optional: true },
-      servicesHeading: { label: "Services heading", initial: "What I build" },
-      servicesIntro: { label: "Services introduction", initial: "From the data model to the interface, I work across the parts of a product that need to fit together.", kind: "area", optional: true, max: 600 },
+      servicesHeading: { label: "Services heading", initial: "Web development" },
+      servicesAccent: { label: "Services heading accent", initial: "from end to end.", optional: true },
+      servicesIntro: { label: "Services introduction", initial: "I build product interfaces, backend services, and WordPress sites that are easy to use and maintain.", kind: "area", optional: true, max: 600 },
       servicesLink: { label: "Services contact link", initial: "Discuss a project", optional: true },
+      skillsLabel: { label: "Skills label", initial: "Technical stack", optional: true },
+      skillsHeading: { label: "Skills heading", initial: "The tools I build with" },
+      skillsFrontend: { label: "Frontend skills (comma separated)", initial: "React, Next.js, TypeScript, Tailwind CSS", optional: true, max: 500 },
+      skillsBackend: { label: "Backend skills (comma separated)", initial: "Node.js, REST APIs, MongoDB, Mongoose", optional: true, max: 500 },
+      skillsCms: { label: "CMS skills (comma separated)", initial: "WordPress, Elementor", optional: true, max: 500 },
+      skillsTooling: { label: "Workflow tools (comma separated)", initial: "Git, GitHub, Vercel", optional: true, max: 500 },
       journeyLabel: { label: "Journey label", initial: "Experience & education", optional: true },
-      journeyHeading: { label: "Journey heading", initial: "Journey" },
+      journeyHeading: { label: "About heading", initial: "About me" },
+      aboutBio: { label: "About biography", initial: "I’m Khandaker Sajjad Hossen, a developer based in Dhaka. I work across the stack, with a focus on making complex workflows clear and building integrations that teams can maintain.", kind: "area", optional: true, max: 900 },
       notesHeading: { label: "Homepage notes heading", initial: "Engineering notes" },
       notesLink: { label: "Notes archive link", initial: "All notes" },
       vaultHeading: { label: "Vault heading", initial: "Future Goals Vault" },
@@ -73,7 +87,7 @@ export const siteGroups = {
       projectStackHeading: { label: "Project technology heading", initial: "Tech stack" },
       notesHeading: { label: "Notes archive heading", initial: "Engineering notes" },
       notesIntro: { label: "Notes archive introduction", initial: "Short explanations of the choices behind everyday application features.", kind: "area", optional: true, max: 600 },
-      footerText: { label: "Footer line (defaults to location)", initial: "", optional: true },
+      footerText: { label: "Footer description (defaults to location)", initial: "Full-stack development for web applications and WordPress sites.", optional: true },
       seoTitle: { label: "Browser title (defaults to name and role)", initial: "", optional: true },
       seoDescription: { label: "Search description", initial: "Projects, experience, and engineering notes from a full-stack software developer in Dhaka.", kind: "area", max: 350 },
     },
@@ -83,6 +97,7 @@ export const siteGroups = {
     fields: {
       label: { label: "Section label", initial: "Contact", optional: true },
       heading: { label: "Contact heading", initial: "Let’s work together" },
+      headingAccent: { label: "Contact heading accent", initial: "on your next project.", optional: true },
       intro: { label: "Contact introduction", initial: "Tell me about the project, role, or problem you have in mind.", kind: "area", optional: true, max: 600 },
       formHeading: { label: "Form heading", initial: "Send an inquiry" },
       submitLabel: { label: "Submit button", initial: "Send message" },
@@ -121,23 +136,24 @@ export const homeSections = {
 };
 
 export type HomeSection = keyof typeof homeSections;
-export const defaultHomeOrder = Object.keys(homeSections) as HomeSection[];
+export const editableHomeSections = Object.keys(homeSections) as HomeSection[];
+export const defaultHomeOrder = editableHomeSections.filter((section) => section !== "vault");
 
 export type Highlight = { value: string; label: string; detail: string };
-export function defaultHighlights(projectCount: number): Highlight[] {
+export function defaultHighlights(): Highlight[] {
   return [
-    { value: String(projectCount), label: "Portfolio projects", detail: "Explore the work and source code" },
-    { value: "Full-stack", label: "Development", detail: "Interfaces, APIs, and data" },
-    { value: "TypeScript", label: "Core language", detail: "Across the frontend and backend" },
-    { value: "API-first", label: "Engineering focus", detail: "REST endpoints and integrations" },
+    { value: "5+", label: "Live web apps", detail: "Next.js, React & full-stack builds" },
+    { value: "2+ yrs", label: "Dev & client work", detail: "Web apps, APIs & WordPress/Elementor" },
+    { value: "100%", label: "TypeScript & Zod", detail: "Strict types and input validation" },
+    { value: "Full-stack", label: "End-to-end flow", detail: "UI, auth, databases & deployment" },
   ];
 }
 
 export const serviceIcons = ["interface", "code", "database", "integration"] as const;
-export type Service = { id: string; title: string; detail: string; icon: typeof serviceIcons[number] };
+export type Service = { id: string; title: string; detail: string; icon: typeof serviceIcons[number]; capabilities?: string[]; tools?: string[] };
 export const defaultServices: Service[] = [
-  { id: "full-stack", title: "Full-stack applications", detail: "Bring an idea to a working web app with a responsive interface, a data layer, and the workflows that connect them.", icon: "interface" },
-  { id: "backend", title: "Backend & APIs", detail: "Build REST endpoints, authentication, and integrations that the frontend can use with predictable inputs and responses.", icon: "code" },
-  { id: "data", title: "Data & dashboards", detail: "Give teams a clear way to manage records, track activity, and make changes through purpose-built admin tools.", icon: "database" },
-  { id: "integrations", title: "Product integrations", detail: "Connect payments, sign-in, and other services to the task the user is trying to finish.", icon: "integration" },
+  { id: "full-stack", title: "Full-stack applications", detail: "Build a web app with a responsive interface, a data layer, and the workflows that connect them.", icon: "interface", capabilities: ["Responsive pages and reusable components", "Forms, dashboards, and interactive workflows"], tools: ["React", "Next.js", "TypeScript"] },
+  { id: "backend", title: "Backend & APIs", detail: "Build REST endpoints, authentication, and integrations with predictable inputs and responses.", icon: "code", capabilities: ["API design and server-side input validation", "Sign-in and third-party service integrations"], tools: ["Node.js", "TypeScript", "REST"] },
+  { id: "data", title: "Data & dashboards", detail: "Give teams clear ways to manage records and make changes through purpose-built admin tools.", icon: "database", capabilities: ["Data modeling and CRUD workflows", "Admin views and access controls"], tools: ["MongoDB", "Mongoose", "React"] },
+  { id: "wordpress", title: "WordPress & Elementor", detail: "Build editable websites and landing pages that teams can update themselves.", icon: "integration", capabilities: ["Responsive layouts and reusable page sections", "Content setup and site handover"], tools: ["WordPress", "Elementor"] },
 ];

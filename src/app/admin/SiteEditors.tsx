@@ -1,7 +1,6 @@
 import { deleteNote, deleteService, saveHomeDisplay, saveNote, savePortrait, saveService, saveSiteGroup } from "@/actions/admin";
-import { MediaImage } from "@/components/site/MediaImage";
 import type { EngineeringNote } from "@/lib/engineering-notes";
-import { defaultHomeOrder, homeSections, serviceIcons, siteGroups } from "@/lib/site-settings";
+import { editableHomeSections, homeSections, serviceIcons, siteGroups } from "@/lib/site-settings";
 import type { Highlight, HomeSection, Service, SiteField, SiteGroup, SiteSettings } from "@/lib/site-settings";
 import { AdminForm } from "./AdminForm";
 import { DeleteRecord, Panel, RecordEditor } from "./ContentEditors";
@@ -10,9 +9,6 @@ import { Area, Field, ImageField, SelectField } from "./EditFields";
 export function PortraitEditor({ portrait }: { portrait: string }) {
   return (
     <Panel id="portrait" title="Portfolio photo">
-      {portrait && (
-        <MediaImage src={portrait} alt="Current portfolio portrait" width={112} height={140} className="aspect-[4/5] w-28 rounded-xl border border-white/15 object-cover" />
-      )}
       <AdminForm label="Save portfolio photo" action={savePortrait} labelledBy="portrait-heading">
         <ImageField label="Portrait image" name="portrait" value={portrait} />
       </AdminForm>
@@ -52,12 +48,12 @@ export function HomeDisplayEditor({ order, highlights }: { order: HomeSection[];
       <AdminForm label="Save homepage layout" action={saveHomeDisplay}>
         <p className="text-sm text-neutral-300">Choose the visible sections and set their order. The introduction stays at the top.</p>
         <div className="space-y-2">
-          {defaultHomeOrder.map((section, index) => (
+          {editableHomeSections.map((section, index) => (
             <div key={section} className="grid grid-cols-[minmax(0,1fr)_5rem] items-center gap-3 rounded-lg border border-white/10 px-3 py-2">
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" name={section} defaultChecked={order.includes(section)} className="size-4 accent-white" />{homeSections[section]}
               </label>
-              <Field label={`${homeSections[section]} position`} name={`${section}Rank`} type="number" min={1} max={6} defaultValue={(order.includes(section) ? order.indexOf(section) : index) + 1} />
+              <Field label={`${homeSections[section]} position`} name={`${section}Rank`} type="number" min={1} max={editableHomeSections.length} defaultValue={(order.includes(section) ? order.indexOf(section) : index) + 1} />
             </div>
           ))}
         </div>
@@ -82,6 +78,8 @@ function ServiceForm({ service }: { service?: Service }) {
     <AdminForm label={service ? "Save service" : "Add service"} action={saveService.bind(null, service?.id ?? null)} resetOnSuccess={!service}>
       <Field label="Service title" name="title" defaultValue={service?.title} maxLength={100} required />
       <Area label="Service description" name="detail" defaultValue={service?.detail} maxLength={600} rows={3} required />
+      <Area label="Capabilities (one per line)" name="capabilities" defaultValue={service?.capabilities?.join("\n")} maxLength={1600} rows={3} />
+      <Field label="Technologies (comma separated)" name="tools" defaultValue={service?.tools?.join(", ")} maxLength={2000} />
       <SelectField label="Service icon" name="icon" options={serviceIcons} defaultValue={service?.icon ?? "interface"} />
     </AdminForm>
   );
