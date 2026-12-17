@@ -1,10 +1,24 @@
-import { deleteNote, deleteService, saveHomeDisplay, saveNote, saveService, saveSiteGroup } from "@/actions/admin";
+import { deleteNote, deleteService, saveHomeDisplay, saveNote, savePortrait, saveService, saveSiteGroup } from "@/actions/admin";
+import { MediaImage } from "@/components/site/MediaImage";
 import type { EngineeringNote } from "@/lib/engineering-notes";
 import { defaultHomeOrder, homeSections, serviceIcons, siteGroups } from "@/lib/site-settings";
 import type { Highlight, HomeSection, Service, SiteField, SiteGroup, SiteSettings } from "@/lib/site-settings";
 import { AdminForm } from "./AdminForm";
 import { DeleteRecord, Panel, RecordEditor } from "./ContentEditors";
 import { Area, Field, ImageField, SelectField } from "./EditFields";
+
+export function PortraitEditor({ portrait }: { portrait: string }) {
+  return (
+    <Panel id="portrait" title="Portfolio photo">
+      {portrait && (
+        <MediaImage src={portrait} alt="Current portfolio portrait" width={112} height={140} className="aspect-[4/5] w-28 rounded-xl border border-white/15 object-cover" />
+      )}
+      <AdminForm label="Save portfolio photo" action={savePortrait} labelledBy="portrait-heading">
+        <ImageField label="Portrait image" name="portrait" value={portrait} />
+      </AdminForm>
+    </Panel>
+  );
+}
 
 export function SiteSettingsEditor({ site }: { site: SiteSettings }) {
   return (
@@ -17,6 +31,7 @@ export function SiteSettingsEditor({ site }: { site: SiteSettings }) {
           <RecordEditor key={group} title={title}>
             <AdminForm label={`Save ${title.toLowerCase()}`} action={saveSiteGroup.bind(null, group)}>
               {Object.entries(namedFields).map(([name, field]) => {
+                if (group === "identity" && name === "portrait") return null;
                 const props = { label: field.label, name, defaultValue: values[name], required: !field.optional };
                 if (field.kind === "image") return <ImageField key={name} label={field.label} name={name} value={values[name]} />;
                 if (field.kind === "select") return <SelectField key={name} {...props} options={field.options ?? []} />;

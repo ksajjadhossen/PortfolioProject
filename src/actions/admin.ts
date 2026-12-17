@@ -188,14 +188,24 @@ export async function saveSiteGroup(group: SiteGroup, _previous: AdminResult, fo
   return mutate(async () => {
     if (!Object.hasOwn(siteGroups, group)) throw new FormError("Unknown settings group.");
     const fields: Record<string, SiteField> = siteGroups[group].fields;
-    const entries = Object.entries(fields);
+    const entries = Object.entries(fields).filter(([name]) => group !== "identity" || name !== "portrait" || form.has(name) || form.has("portraitUpload"));
     const settings = Object.fromEntries(entries.map(([name, field]) => [name, readSiteField(form, name, field)]));
     const imageFields = entries.filter(([, field]) => field.kind === "image").map(([name]) => name);
 
     await withSiteImages(form, imageFields, (images) => updatePortfolio((data) => {
-      data.site = { ...data.site, [group]: { ...settings, ...images } };
+      data.site = { ...data.site, [group]: { ...data.site?.[group], ...settings, ...images } };
     }));
   }, "Website settings saved.", true);
+}
+
+export async function savePortrait(_previous: AdminResult, form: FormData) {
+  return mutate(() => withSiteImages(form, ["portrait"], (images) => {
+    if (!images.portrait && !form.has("portrait")) throw new FormError("Choose a portrait or enter its image path.");
+    const portrait = images.portrait ?? readImageLink(form, "portrait", "Portrait image");
+    return updatePortfolio((data) => {
+      data.site = { ...data.site, identity: { ...data.site?.identity, portrait } };
+    });
+  }), "Portfolio portrait saved.", true);
 }
 
 export async function saveHomeDisplay(_previous: AdminResult, form: FormData) {

@@ -29,11 +29,12 @@ export function SelectField({ label, options, id: suppliedId, ...props }: Compon
 }
 
 export function ImageField({ label, name, value }: { label: string; name: string; value: string }) {
+  const uploadHelp = useId();
   return (
     <div className="space-y-2">
       <Field key={value} label={`${label} path or URL`} name={name} defaultValue={value} maxLength={2048} />
-      <Field label={`Upload ${label.toLowerCase()}`} name={`${name}Upload`} type="file" accept="image/png,image/jpeg,image/webp" />
-      <p className="text-xs text-neutral-400">PNG, JPEG, or WebP up to 2 MB.</p>
+      <Field label={`Upload ${label.toLowerCase()}`} name={`${name}Upload`} type="file" accept="image/png,image/jpeg,image/webp" aria-describedby={uploadHelp} />
+      <p id={uploadHelp} className="text-xs text-neutral-400">PNG, JPEG, or WebP up to 2 MB.</p>
     </div>
   );
 }

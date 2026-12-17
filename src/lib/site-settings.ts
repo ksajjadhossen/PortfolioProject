@@ -49,7 +49,7 @@ export const siteGroups = {
   sections: {
     title: "Section headings and copy",
     fields: {
-      workHeading: { label: "Homepage projects heading", initial: "Project showcase" },
+      workHeading: { label: "Homepage projects heading", initial: "Live systems showcase" },
       workLink: { label: "Project archive link", initial: "All projects" },
       servicesLabel: { label: "Services label", initial: "Services", optional: true },
       servicesHeading: { label: "Services heading", initial: "What I build" },
@@ -92,7 +92,7 @@ export const siteGroups = {
   appearance: {
     title: "Appearance",
     fields: {
-      accent: { label: "Accent palette", initial: "forest", kind: "select", options: ["forest", "clay", "ochre"] },
+      accent: { label: "Accent palette", initial: "ochre", kind: "select", options: ["forest", "clay", "ochre"] },
       theme: { label: "Default theme", initial: "light", kind: "select", options: ["light", "dark", "system"] },
     },
   },

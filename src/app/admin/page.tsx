@@ -12,7 +12,7 @@ import { AdminForm } from "./AdminForm";
 import { JourneyEditor, ProfileEditor, ProjectsEditor, VaultEditor } from "./ContentEditors";
 import { Field } from "./EditFields";
 import { InquiryInbox } from "./InquiryInbox";
-import { HomeDisplayEditor, NotesEditor, ServicesEditor, SiteSettingsEditor } from "./SiteEditors";
+import { HomeDisplayEditor, NotesEditor, PortraitEditor, ServicesEditor, SiteSettingsEditor } from "./SiteEditors";
 
 export const metadata: Metadata = {
   title: "Portfolio Admin",
@@ -71,6 +71,7 @@ export default async function AdminPage() {
       {content && vault ? (
         <>
           <nav aria-label="Admin sections" className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-neutral-300">
+            <a href="#portrait" className="hover:text-white">Portfolio photo</a>
             <a href="#website" className="hover:text-white">Website settings</a>
             <a href="#home-layout" className="hover:text-white">Homepage layout</a>
             <a href="#journey" className="hover:text-white">Journey</a>
@@ -82,6 +83,7 @@ export default async function AdminPage() {
             <a href="#inquiries" className="hover:text-white">Contact inbox</a>
           </nav>
           <div className="grid items-start gap-5 lg:grid-cols-2">
+            <PortraitEditor portrait={content.site.identity.portrait} />
             <SiteSettingsEditor site={content.site} />
             <HomeDisplayEditor order={content.homeOrder} highlights={content.highlights} />
             <ProfileEditor profile={content.profile} />
