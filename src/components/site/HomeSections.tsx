@@ -57,7 +57,7 @@ export function PortfolioHero({ profile, site, highlights, order }: { profile: P
             {identity.portrait ? <MediaImage src={identity.portrait} alt={name} fill fetchPriority="high" sizes="(max-width: 720px) 90vw, (max-width: 992px) 40vw, 400px" /> : <span className="site-portrait-initials" aria-hidden="true">{identity.mark}</span>}
           </div>
           <figcaption>
-            <div><strong>{name}</strong>{hero.photoCaption && <span>{hero.photoCaption}</span>}</div>
+            <div><strong className="site-portrait-name">{name}</strong>{hero.photoCaption && <span className="site-portrait-role">{hero.photoCaption}</span>}</div>
             {hero.photoStatus && <span className="site-photo-status"><i aria-hidden="true" />{hero.photoStatus}</span>}
           </figcaption>
         </figure>
