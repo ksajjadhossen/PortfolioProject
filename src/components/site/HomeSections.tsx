@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, Braces, Check, Database, ExternalLink, GitBranch, LayoutPanelLeft, Mail, MapPin } from "lucide-react";
+import { Github as GitHub, Linkedin as LinkedIn, Mail, ArrowUpRight as ExternalLink } from "@deemlol/next-icons";
+import { ArrowUpRight, AtSign, Braces, Check, Code2, Database, GitBranch, LayoutPanelLeft, MapPin } from "lucide-react";
 import type { Journey, Profile } from "@/lib/portfolio-store";
 import type { Highlight, HomeSection, Service, SiteSettings } from "@/lib/site-settings";
 import { MediaImage } from "./MediaImage";
@@ -18,6 +19,9 @@ export function SectionHeading({ id, label, title, accent }: { id: string; label
 export function PortfolioHero({ profile, site, highlights, order }: { profile: Profile; site: SiteSettings; highlights: Highlight[]; order: HomeSection[] }) {
   const { identity, hero } = site;
   const name = `${identity.firstName} ${identity.lastName}`;
+  const nameParts = identity.firstName.trim().split(/\s+/).filter(Boolean);
+  const nameAccent = nameParts.pop() ?? identity.firstName;
+  const namePrefix = nameParts.join(" ");
   const stack = splitTools(hero.stack);
   const primaryHref = (hero.primaryLink === "/#Contact" || hero.primaryLink === "#Contact") && !order.includes("contact")
     ? identity.email ? `mailto:${identity.email}` : ""
@@ -29,13 +33,13 @@ export function PortfolioHero({ profile, site, highlights, order }: { profile: P
           <p className="site-hero-status"><i aria-hidden="true" />{profile.statusBadge}</p>
           <p className="site-label site-hero-role">{[profile.headline, hero.specialty].filter(Boolean).join(" · ")}</p>
           <h1 id="hero-heading">
-            {identity.firstName}
+            <span className="site-hero-firstline">{namePrefix && <>{namePrefix} </>}<span className="site-hero-name-accent">{nameAccent}</span></span>
             <span className="site-hero-surname">{identity.lastName}</span>
           </h1>
           <p className="site-hero-description">{hero.bio}</p>
           <div className="site-actions">
             {hero.primaryLabel && primaryHref && <Link href={primaryHref} className="site-button site-button-primary">{hero.primaryLabel} <ArrowUpRight size={16} aria-hidden="true" /></Link>}
-            {profile.resumeUrl && <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="site-button site-button-quiet">{hero.resumeLabel} <ArrowUpRight size={16} aria-hidden="true" /></a>}
+            {profile.resumeUrl && <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="site-button site-button-quiet site-hero-resume">View Resume <ExternalLink size={16} aria-hidden="true" /></a>}
           </div>
           <div className="site-hero-details" id="Skills">
             {stack.length > 0 && <div className="site-hero-stack">
@@ -43,10 +47,12 @@ export function PortfolioHero({ profile, site, highlights, order }: { profile: P
               <ul className="site-tags">{stack.map((tool) => <li key={tool}>{tool}</li>)}</ul>
             </div>}
             <div className="site-hero-links">
-              {identity.location && <span><MapPin size={16} aria-hidden="true" />{identity.location}</span>}
-              {identity.github && <a href={identity.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={13} aria-hidden="true" /></a>}
-              {identity.linkedin && <a href={identity.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={13} aria-hidden="true" /></a>}
-              {identity.email && <a href={`mailto:${identity.email}`} aria-label="Email"><Mail size={17} aria-hidden="true" /></a>}
+              {identity.location && <span><MapPin className="site-hero-location-icon" size={16} aria-hidden="true" />{identity.location}</span>}
+              {identity.github && <a className="site-hero-social-link" href={identity.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><GitHub className="site-hero-social-icon" size={19} aria-hidden="true" /></a>}
+              {identity.linkedin && <a className="site-hero-social-link" href={identity.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><LinkedIn className="site-hero-social-icon" size={19} aria-hidden="true" /></a>}
+              {identity.x && <a href={identity.x} target="_blank" rel="noopener noreferrer"><AtSign size={16} aria-hidden="true" />X</a>}
+              {identity.devto && <a href={identity.devto} target="_blank" rel="noopener noreferrer"><Code2 size={16} aria-hidden="true" />Dev.to</a>}
+              {identity.email && <a className="site-hero-social-link" href={`mailto:${identity.email}`} aria-label="Email" title="Email"><Mail className="site-hero-social-icon" size={19} aria-hidden="true" /></a>}
             </div>
           </div>
         </div>
@@ -181,7 +187,7 @@ export function ContactSection({ resumeUrl }: { resumeUrl: string | null }) {
           <div className="site-conversation-actions" role="group" aria-label="Contact options">
             <a className="site-conversation-button is-primary" href={`mailto:${email}?subject=${encodeURIComponent("Schedule a meeting")}`}>SCHEDULE A MEETING</a>
             <a className="site-conversation-button" href={`mailto:${email}?subject=${encodeURIComponent("Project inquiry")}`}>SEND INQUIRY</a>
-            {resumeUrl && <a className="site-conversation-button" href={resumeUrl} target="_blank" rel="noopener noreferrer">RESUME <ArrowUpRight size={14} aria-hidden="true" /></a>}
+            {resumeUrl && <a className="site-conversation-button" href={resumeUrl} target="_blank" rel="noopener noreferrer">RESUME <ExternalLink size={14} aria-hidden="true" /></a>}
           </div>
         </div>
       </div>

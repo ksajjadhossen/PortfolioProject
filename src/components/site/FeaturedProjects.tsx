@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Code } from "lucide-react";
+import { BrowserShare, Github as GitHub } from "@deemlol/next-icons";
+import { ArrowRight, Code } from "lucide-react";
 import type { Project } from "@/lib/portfolio-store";
 import { mediaFor, projectUrl } from "@/lib/site-content";
 import type { SiteSettings } from "@/lib/site-settings";
@@ -40,8 +41,8 @@ export function FeaturedProjects({ projects, headings }: { projects: Project[]; 
                 {!!project.techStack.length && <ul className="site-tags">{project.techStack.map((tool, index) => <li key={index}>{tool}</li>)}</ul>}
                 <div className="site-featured-links">
                   <Link href={href} className="site-text-link">Case study <ArrowRight size={16} aria-hidden="true" /></Link>
-                  {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live site <ArrowUpRight size={14} aria-hidden="true" /></a>}
-                  {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">Source <ArrowUpRight size={14} aria-hidden="true" /></a>}
+                  {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live site <BrowserShare className="site-project-action-icon" size={15} aria-hidden="true" /></a>}
+                  {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">Source <GitHub className="site-project-action-icon" size={15} aria-hidden="true" /></a>}
                 </div>
               </div>
             </div>

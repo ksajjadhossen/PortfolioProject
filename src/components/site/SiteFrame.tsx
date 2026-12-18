@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cookies } from "next/headers";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { Github as GitHub, Linkedin as LinkedIn, Mail, ArrowUpRight as ExternalLink } from "@deemlol/next-icons";
 import type { HomeSection, SiteSettings } from "@/lib/site-settings";
 import { SiteHeader } from "./SiteHeader";
 import { MediaImage } from "./MediaImage";
@@ -47,15 +47,15 @@ export async function SiteFrame({ children, site, order }: { children: ReactNode
             <nav aria-label="Resources">
               <h2 className="site-label">Resources</h2>
               <Link href="/notes">Blogs</Link>
-              {identity.email && <a href={`mailto:${identity.email}?subject=Partnership%20inquiry`}>Partners</a>}
+              {identity.email && <a href={`mailto:${identity.email}?subject=Partnership%20inquiry`}><Mail size={16} aria-hidden="true" />Partners</a>}
             </nav>
             <nav aria-label="Connect">
               <h2 className="site-label">Connect</h2>
-              {identity.linkedin && <a href={identity.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={13} aria-hidden="true" /></a>}
-              {identity.github && <a href={identity.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={13} aria-hidden="true" /></a>}
-              {identity.x && <a href={identity.x} target="_blank" rel="noopener noreferrer">X (Twitter) <ArrowUpRight size={13} aria-hidden="true" /></a>}
-              {identity.devto && <a href={identity.devto} target="_blank" rel="noopener noreferrer">Dev.to <ArrowUpRight size={13} aria-hidden="true" /></a>}
-              {identity.email && <a href={`mailto:${identity.email}`}>Email <ArrowUpRight size={13} aria-hidden="true" /></a>}
+              {identity.linkedin && <a href={identity.linkedin} target="_blank" rel="noopener noreferrer"><LinkedIn size={16} aria-hidden="true" />LinkedIn</a>}
+              {identity.github && <a href={identity.github} target="_blank" rel="noopener noreferrer"><GitHub size={16} aria-hidden="true" />GitHub</a>}
+              {identity.x && <a href={identity.x} target="_blank" rel="noopener noreferrer"><ExternalLink size={14} aria-hidden="true" />X (Twitter)</a>}
+              {identity.devto && <a href={identity.devto} target="_blank" rel="noopener noreferrer"><ExternalLink size={14} aria-hidden="true" />Dev.to</a>}
+              {identity.email && <a href={`mailto:${identity.email}`}><Mail size={16} aria-hidden="true" />Email</a>}
             </nav>
           </div>
           <div className="site-footer-meta">
