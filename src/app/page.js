@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { ArrowUpRight } from "lucide-react";
 import FutureVault from "@/components/FutureVault";
+import { EngineeringPhilosophy } from "@/components/site/EngineeringPhilosophy";
 import { ContactSection, JourneySection, PortfolioHero, Services, SkillsSection } from "@/components/site/HomeSections";
 import { FeaturedProjects } from "@/components/site/FeaturedProjects";
 import { NoteList } from "@/components/site/NoteList";
@@ -20,6 +21,7 @@ export default async function Home() {
     services: <>
       <Services services={services} site={site} />
       <SkillsSection headings={headings} />
+      <EngineeringPhilosophy />
     </>,
     journey: <JourneySection entries={journey} headings={headings} />,
     notes: <section id="Blogs" className="site-notes-band site-section" aria-labelledby="notes-heading">
