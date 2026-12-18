@@ -105,21 +105,27 @@ export function CheckList({ entries }: { entries: string[] }) {
 
 export function SkillsSection({ headings }: { headings: SiteSettings["sections"] }) {
   const groups = [
-    { name: "Frontend", icon: LayoutPanelLeft, tools: splitTools(headings.skillsFrontend) },
-    { name: "Backend & data", icon: Database, tools: splitTools(headings.skillsBackend) },
-    { name: "Content management", icon: Braces, tools: splitTools(headings.skillsCms) },
-    { name: "Workflow & deployment", icon: GitBranch, tools: splitTools(headings.skillsTooling) },
-  ].filter(({ tools }) => tools.length > 0);
-  if (!groups.length) return null;
+    { name: "Backend & APIs", icon: Braces, tools: splitTools(headings.skillsBackend), badges: { "Node.js": "Daily", "Express.js": "Daily", "REST API design": "Daily" } as Record<string, string> },
+    { name: "Database & cache", icon: Database, tools: splitTools(headings.skillsData), badges: { MongoDB: "Core", Mongoose: "Core" } as Record<string, string> },
+    { name: "Frontend craft", icon: LayoutPanelLeft, tools: splitTools(headings.skillsFrontend), badges: { React: "Stack", "Next.js": "Stack", TypeScript: "Stack", "Tailwind CSS": "Stack" } as Record<string, string> },
+    { name: "DevOps, CMS & tooling", icon: GitBranch, tools: [...splitTools(headings.skillsTooling), ...splitTools(headings.skillsCms)], badges: { "Git / GitHub": "Prod", Vercel: "Prod", Linux: "Daily", "VS Code": "Prod", Postman: "Prod" } as Record<string, string> },
+  ].map((group) => ({
+    ...group,
+    tools: group.tools.filter((tool) => !["render", "cloudinary", "bullmq", "websockets", "websocket"].includes(tool.toLowerCase().replace(/[^a-z0-9]/g, ""))),
+  }));
 
   return <section id="TechnicalSkills" className="site-container site-section" aria-labelledby="skills-heading">
-    <div className="site-editorial-head">
-      <SectionHeading id="skills-heading" label={headings.skillsLabel} title={headings.skillsHeading} />
+    <div className="site-editorial-head site-skills-head">
+      <div>
+        {headings.skillsLabel && <p className="site-label site-section-label">{headings.skillsLabel}</p>}
+        <h2 id="skills-heading" className="site-heading">{headings.skillsHeading}{headings.skillsAccent && <> <em>{headings.skillsAccent}</em></>}</h2>
+      </div>
+      {headings.skillsIntro && <p className="site-editorial-aside">{headings.skillsIntro}</p>}
     </div>
     <div className="site-skills-grid">
-      {groups.map(({ name, icon: Icon, tools }) => <article key={name} className="site-skill">
-        <h3><Icon size={17} aria-hidden="true" />{name}</h3>
-        <ul>{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+      {groups.map(({ name, icon: Icon, tools, badges }) => <article key={name} className="site-skill">
+        <h3><Icon size={17} aria-hidden="true" /><span>{name}</span></h3>
+        <ul>{tools.map((tool) => <li key={tool}><span>{tool}</span>{badges[tool] && <span className="site-skill-badge">{badges[tool]}</span>}</li>)}</ul>
       </article>)}
     </div>
   </section>;

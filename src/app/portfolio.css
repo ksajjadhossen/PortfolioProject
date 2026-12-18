@@ -310,11 +310,18 @@ html:has(.site-shell) { scroll-padding-top: 5rem; }
 .site-check-list li { display: flex; align-items: start; gap: .55rem; }
 .site-check-list svg { flex: none; color: var(--accent); margin-block-start: .16rem; }
 
-.site-skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-.site-skill { padding: 1.15rem; min-width: 0; border: 1px solid var(--rule); border-radius: .8rem; background: var(--surface); overflow-wrap: anywhere; }
-.site-skill h3 { display: flex; align-items: start; gap: .5rem; margin-block-end: .8rem; font: 720 1.03rem/1.3 var(--font-display), sans-serif; }
-.site-skill svg { flex: none; color: var(--accent); margin-block-start: .13rem; }
-.site-skill li { color: var(--quiet); border-block-start: 1px solid var(--rule); padding-block: .55rem; font-size: .88rem; }
+.site-skills-head { grid-template-columns: minmax(0, 1.2fr) minmax(17rem, .8fr); align-items: end; }
+.site-skills-head .site-section-label::before { content: "•"; width: auto; height: auto; background: none; color: var(--accent); font-size: .8em; }
+.site-skills-head .site-editorial-aside { max-width: 29rem; justify-self: end; }
+.site-skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 1.25rem; }
+.site-skill { min-width: 0; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 1rem; background: var(--surface); overflow-wrap: anywhere; }
+.site-skill h3 { display: flex; align-items: center; gap: .65rem; margin-block-end: .45rem; padding-block-end: 1rem; border-block-end: 1px solid var(--rule); font: 700 1rem/1.3 var(--font-display), sans-serif; }
+.site-skill h3 svg { flex: none; color: var(--accent); }
+.site-skill ul { margin: 0; }
+.site-skill li { display: flex; align-items: center; justify-content: space-between; gap: .45rem; min-width: 0; padding-block: .65rem; border-block-end: 1px solid var(--rule); color: var(--quiet); font-size: .82rem; line-height: 1.35; }
+.site-skill li:last-child { border-block-end: 0; }
+.site-skill li > span:first-child { min-width: 0; }
+.site-skill-badge { flex: none; padding: .15rem .42rem; border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--rule)); border-radius: 999px; color: var(--accent); background: color-mix(in srgb, var(--paper-deep) 45%, var(--surface)); font-size: .63rem; font-weight: 600; line-height: 1.2; }
 
 .site-split { display: grid; grid-template-columns: minmax(0, .73fr) minmax(0, 1.27fr); gap: clamp(1.6rem, 4vw, 4.5rem); }
 .site-about-copy { color: var(--quiet); white-space: pre-line; line-height: 1.65; margin-block-start: 1rem; }
@@ -421,6 +428,7 @@ html:has(.site-shell) { scroll-padding-top: 5rem; }
   .site-hero, .site-featured-project, .site-services-grid, .site-editorial-head { grid-template-columns: minmax(0, 1fr); }
   .site-services-grid { grid-auto-rows: auto; }
   .site-services-head .site-editorial-aside { width: 100%; justify-self: start; }
+  .site-skills-head .site-editorial-aside { width: 100%; justify-self: start; }
   .site-featured-aside { width: 100%; justify-self: start; justify-items: start; text-align: left; }
   .site-featured-media { aspect-ratio: 1.3; min-height: 0; }
   .site-featured-screen { min-height: 0; }
@@ -437,6 +445,7 @@ html:has(.site-shell) { scroll-padding-top: 5rem; }
 
 @media (max-width: 38rem) {
   .site-hero-description { margin-block: 1.1rem; }
+  .site-skills-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
   .site-highlights > div { padding: .9rem; }
   .site-project-grid, .site-note-grid { grid-template-columns: minmax(0, 1fr); }
   .site-journey > li { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
