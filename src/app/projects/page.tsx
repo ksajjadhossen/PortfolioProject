@@ -10,13 +10,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ category?: string | string[] }> }) {
-  const [{ projects, site, homeOrder }, { category }] = await Promise.all([getPortfolioContent(), searchParams]);
+  const [{ projects, site, profile, homeOrder }, { category }] = await Promise.all([getPortfolioContent(), searchParams]);
   const categories = [...new Set(projects.map((project) => project.category))].sort((a, b) => a.localeCompare(b));
   const chosen = typeof category === "string" && categories.includes(category) ? category : undefined;
   const visibleProjects = chosen ? projects.filter((project) => project.category === chosen) : projects;
 
   return (
-    <SiteFrame site={site} order={homeOrder}>
+    <SiteFrame site={site} profile={profile} order={homeOrder}>
       <section className="site-container site-section site-index" aria-labelledby="projects-heading">
         <h1 id="projects-heading" className="site-display">{site.pages.projectsHeading}</h1>
         {site.pages.projectsIntro && <p className="site-intro">{site.pages.projectsIntro}</p>}

@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AboutPage() {
   const { journey, profile, site, homeOrder, services } = await getPortfolioContent();
   return (
-    <SiteFrame site={site} order={homeOrder}>
+    <SiteFrame site={site} profile={profile} order={homeOrder}>
       <div className="site-about-page">
         <AboutIntro site={site} profile={profile} journey={journey} />
         <AboutServices services={services} site={site} />

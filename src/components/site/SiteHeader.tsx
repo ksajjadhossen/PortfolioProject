@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, Moon, Sun } from "lucide-react";
 import type { HomeSection, SiteSettings } from "@/lib/site-settings";
-import { MediaImage } from "./MediaImage";
+import { SiteMark } from "./SiteMark";
 
 export function SiteHeader({ site, order, initialTheme }: { site: SiteSettings; order: HomeSection[]; initialTheme: string }) {
   const pathname = usePathname();
@@ -66,9 +66,7 @@ export function SiteHeader({ site, order, initialTheme }: { site: SiteSettings; 
       <header className="site-bar" ref={header} data-stuck={stuck || undefined}>
       <div className="site-container site-nav-row">
         <Link href="/" className="site-brand" aria-label={name} onClick={close} aria-current={pathname === "/" ? "page" : undefined}>
-          <span className="site-mark" aria-hidden="true">
-            {identity.logo ? <MediaImage src={identity.logo} alt="" width={36} height={36} /> : identity.mark}
-          </span>
+          <SiteMark identity={identity} />
         </Link>
         <nav aria-label="Main navigation" className="site-navigation">
           <button type="button" className="site-menu-button" popoverTarget="site-menu" aria-controls="site-menu">

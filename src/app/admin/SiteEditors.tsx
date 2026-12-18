@@ -1,20 +1,10 @@
-import { deleteNote, deleteService, saveHomeDisplay, saveNote, savePortrait, saveService, saveSiteGroup } from "@/actions/admin";
+import { deleteNote, deleteService, saveHomeDisplay, saveNote, saveService, saveSiteGroup } from "@/actions/admin";
 import type { EngineeringNote } from "@/lib/engineering-notes";
 import { editableHomeSections, homeSections, serviceIcons, siteGroups } from "@/lib/site-settings";
 import type { Highlight, HomeSection, Service, SiteField, SiteGroup, SiteSettings } from "@/lib/site-settings";
 import { AdminForm } from "./AdminForm";
 import { DeleteRecord, Panel, RecordEditor } from "./ContentEditors";
 import { Area, Field, ImageField, SelectField } from "./EditFields";
-
-export function PortraitEditor({ portrait }: { portrait: string }) {
-  return (
-    <Panel id="portrait" title="Portfolio photo">
-      <AdminForm label="Save portfolio photo" action={savePortrait} labelledBy="portrait-heading">
-        <ImageField label="Portrait image" name="portrait" value={portrait} />
-      </AdminForm>
-    </Panel>
-  );
-}
 
 export function SiteSettingsEditor({ site }: { site: SiteSettings }) {
   return (
@@ -27,7 +17,6 @@ export function SiteSettingsEditor({ site }: { site: SiteSettings }) {
           <RecordEditor key={group} title={title}>
             <AdminForm label={`Save ${title.toLowerCase()}`} action={saveSiteGroup.bind(null, group)}>
               {Object.entries(namedFields).map(([name, field]) => {
-                if (group === "identity" && name === "portrait") return null;
                 const props = { label: field.label, name, defaultValue: values[name], required: !field.optional };
                 if (field.kind === "image") return <ImageField key={name} label={field.label} name={name} value={values[name]} />;
                 if (field.kind === "select") return <SelectField key={name} {...props} options={field.options ?? []} />;

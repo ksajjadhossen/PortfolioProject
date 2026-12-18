@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProjectPage({ params }: Props) {
-  const [{ id }, { projects, site, homeOrder }] = await Promise.all([params, getPortfolioContent()]);
+  const [{ id }, { projects, site, profile, homeOrder }] = await Promise.all([params, getPortfolioContent()]);
   const position = projects.findIndex((item) => item.id === id);
   if (position < 0) notFound();
 
@@ -25,7 +25,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects.length > 1 ? projects[(position + 1) % projects.length] : undefined;
 
   return (
-    <SiteFrame site={site} order={homeOrder}>
+    <SiteFrame site={site} profile={profile} order={homeOrder}>
       <article className="site-container site-section site-detail">
         <Link href="/projects" className="site-text-link"><ArrowLeft size={18} aria-hidden="true" />{site.sections.workLink}</Link>
         <header>

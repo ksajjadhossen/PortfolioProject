@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Github as GitHub, Linkedin as LinkedIn, Mail, ArrowUpRight as ExternalLink } from "@deemlol/next-icons";
-import { ArrowUpRight, AtSign, Braces, Check, Code2, Database, GitBranch, LayoutPanelLeft, MapPin } from "lucide-react";
+import { ArrowUpRight, Braces, Check, Database, GitBranch, LayoutPanelLeft, Mail, MapPin } from "lucide-react";
 import type { Journey, Profile } from "@/lib/portfolio-store";
 import type { Highlight, HomeSection, Service, SiteSettings } from "@/lib/site-settings";
 import { MediaImage } from "./MediaImage";
+import { SocialLinks } from "./SocialLinks";
 
 function splitTools(value: string) {
   return [...new Set(value.split(",").map((tool) => tool.trim()).filter(Boolean))];
@@ -39,7 +39,7 @@ export function PortfolioHero({ profile, site, highlights, order }: { profile: P
           <p className="site-hero-description">{hero.bio}</p>
           <div className="site-actions">
             {hero.primaryLabel && primaryHref && <Link href={primaryHref} className="site-button site-button-primary">{hero.primaryLabel} <ArrowUpRight size={16} aria-hidden="true" /></Link>}
-            {profile.resumeUrl && <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="site-button site-button-quiet site-hero-resume">View Resume <ExternalLink size={16} aria-hidden="true" /></a>}
+            {profile.resumeUrl && <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="site-button site-button-quiet site-hero-resume">{hero.resumeLabel} <ArrowUpRight size={16} aria-hidden="true" /></a>}
           </div>
           <div className="site-hero-details" id="Skills">
             {stack.length > 0 && <div className="site-hero-stack">
@@ -47,18 +47,14 @@ export function PortfolioHero({ profile, site, highlights, order }: { profile: P
               <ul className="site-tags">{stack.map((tool) => <li key={tool}>{tool}</li>)}</ul>
             </div>}
             <div className="site-hero-links">
-              {identity.location && <span><MapPin className="site-hero-location-icon" size={16} aria-hidden="true" />{identity.location}</span>}
-              {identity.github && <a className="site-hero-social-link" href={identity.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><GitHub className="site-hero-social-icon" size={19} aria-hidden="true" /></a>}
-              {identity.linkedin && <a className="site-hero-social-link" href={identity.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><LinkedIn className="site-hero-social-icon" size={19} aria-hidden="true" /></a>}
-              {identity.x && <a href={identity.x} target="_blank" rel="noopener noreferrer"><AtSign size={16} aria-hidden="true" />X</a>}
-              {identity.devto && <a href={identity.devto} target="_blank" rel="noopener noreferrer"><Code2 size={16} aria-hidden="true" />Dev.to</a>}
-              {identity.email && <a className="site-hero-social-link" href={`mailto:${identity.email}`} aria-label="Email" title="Email"><Mail className="site-hero-social-icon" size={19} aria-hidden="true" /></a>}
+              {identity.location && <span><MapPin className="site-hero-location-icon" size={16} aria-hidden="true" />{identity.location}{identity.timezone && <> <span aria-hidden="true">·</span> {identity.timezone}</>}</span>}
+              <SocialLinks identity={identity} variant="hero" />
             </div>
           </div>
         </div>
         <figure className="site-portrait">
           <div className="site-portrait-image">
-            {identity.portrait ? <MediaImage src={identity.portrait} alt={name} fill preload sizes="(max-width: 440px) 90vw, 400px" /> : <span className="site-portrait-initials" aria-hidden="true">{identity.mark}</span>}
+            {identity.portrait ? <MediaImage src={identity.portrait} alt={name} fill fetchPriority="high" sizes="(max-width: 720px) 90vw, (max-width: 992px) 40vw, 400px" /> : <span className="site-portrait-initials" aria-hidden="true">{identity.mark}</span>}
           </div>
           <figcaption>
             <div><strong>{name}</strong>{hero.photoCaption && <span>{hero.photoCaption}</span>}</div>
@@ -148,7 +144,7 @@ export function JourneySection({ entries, headings, standalone = false }: { entr
       </div>
       {entries.length ? <ol className={`site-journey${standalone ? " site-about-experience-list" : ""}`}>
         {entries.map((entry) => (
-          <li key={entry.id}>
+          <li key={entry.id} className={entry.id === "engineering-workshop-experience" ? "site-journey-workshop" : undefined}>
             {standalone
               ? <div className="site-about-journey-meta"><p className="site-label">{entry.period}</p><p className="site-organization">{entry.organization}</p></div>
               : <p className="site-label">{entry.period}</p>}
@@ -156,10 +152,10 @@ export function JourneySection({ entries, headings, standalone = false }: { entr
               <h3>{entry.title}</h3>
               {!standalone && <p className="site-organization">{entry.organization}</p>}
               <p className="site-journey-copy">{entry.summary}</p>
-              {entry.details && <p className="site-journey-copy">{entry.details}</p>}
+              {entry.details && <p className={`site-journey-copy${entry.tags.includes("C Programming") ? " site-journey-coursework" : ""}`}>{entry.details}</p>}
               {entry.credentialId && <p className="site-muted">Credential ID {entry.credentialId}</p>}
-              {entry.verifyUrl && <a href={entry.verifyUrl} target="_blank" rel="noopener noreferrer" className="site-text-link">Verify credential <ExternalLink size={14} aria-hidden="true" /></a>}
-              {!!entry.tags.length && <ul className="site-tags">{entry.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>}
+              {entry.verifyUrl && <a href={entry.verifyUrl} target="_blank" rel="noopener noreferrer" className="site-text-link">Verify credential <ArrowUpRight size={14} aria-hidden="true" /></a>}
+              {!!entry.tags.length && <ul className={`site-tags${entry.tags.includes("C Programming") ? " site-journey-topics" : ""}`}>{entry.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>}
             </div>
           </li>
         ))}
@@ -168,8 +164,8 @@ export function JourneySection({ entries, headings, standalone = false }: { entr
   );
 }
 
-export function ContactSection({ resumeUrl }: { resumeUrl: string | null }) {
-  const email = "ksajjadhossen07@gmail.com";
+export function ContactSection({ resumeUrl, site }: { resumeUrl: string | null; site: SiteSettings }) {
+  const { email, location, timezone } = site.identity;
   return (
     <section id="Contact" className="site-container site-section" aria-labelledby="contact-heading">
       <div className="site-conversation-card">
@@ -180,16 +176,16 @@ export function ContactSection({ resumeUrl }: { resumeUrl: string | null }) {
               <span>Have a system</span>
               <span>worth <em>architecting?</em></span>
             </h2>
-            <p className="site-conversation-description">Whether you are hiring for a Software Developer role, need a scalable full-stack web app, or want a clean WordPress/Elementor build, my inbox is open.</p>
+            <p className="site-conversation-description">Whether you are hiring for a Software Developer Intern, need a scalable full-stack web app, or want a clean WordPress/Elementor build, my inbox is open.</p>
             <div className="site-conversation-meta">
-              <span><MapPin size={15} aria-hidden="true" />Dhaka, Bangladesh <span aria-hidden="true">•</span> UTC+6</span>
-              <a href={`mailto:${email}`}><Mail size={15} aria-hidden="true" />{email}</a>
+              {(location || timezone) && <span><MapPin size={15} aria-hidden="true" />{location}{location && timezone && <span aria-hidden="true">•</span>}{timezone}</span>}
+              {email && <a href={`mailto:${email}`}><Mail size={15} aria-hidden="true" />{email}</a>}
             </div>
           </div>
           <div className="site-conversation-actions" role="group" aria-label="Contact options">
-            <a className="site-conversation-button is-primary" href={`mailto:${email}?subject=${encodeURIComponent("Schedule a meeting")}`}>SCHEDULE A MEETING</a>
-            <a className="site-conversation-button" href={`mailto:${email}?subject=${encodeURIComponent("Project inquiry")}`}>SEND INQUIRY</a>
-            {resumeUrl && <a className="site-conversation-button" href={resumeUrl} target="_blank" rel="noopener noreferrer">RESUME <ExternalLink size={14} aria-hidden="true" /></a>}
+            {email && <a className="site-conversation-button is-primary" href={`mailto:${email}?subject=${encodeURIComponent("Schedule a meeting")}`}>SCHEDULE A MEETING</a>}
+            {email && <a className="site-conversation-button" href={`mailto:${email}?subject=${encodeURIComponent("Project inquiry")}`}>SEND INQUIRY</a>}
+            {resumeUrl && <a className="site-conversation-button" href={resumeUrl} target="_blank" rel="noopener noreferrer">RESUME <ArrowUpRight size={14} aria-hidden="true" /></a>}
           </div>
         </div>
       </div>

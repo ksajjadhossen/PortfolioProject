@@ -21,14 +21,14 @@ export function AboutIntro({ site, profile, journey }: { site: SiteSettings; pro
           {hero.bio && <p className="site-about-secondary">{hero.bio}</p>}
           <div className="site-actions site-about-actions">
             {email && <a href={`mailto:${email}?subject=${encodeURIComponent("Schedule a meeting")}`} className="site-button site-button-primary">Schedule a meeting <ArrowUpRight size={16} aria-hidden="true" /></a>}
-            {profile.resumeUrl && <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="site-button site-button-quiet">View resume <ArrowUpRight size={16} aria-hidden="true" /></a>}
+            {profile.resumeUrl && <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="site-button site-button-quiet">{hero.resumeLabel} <ArrowUpRight size={16} aria-hidden="true" /></a>}
           </div>
         </div>
 
         <aside className="site-about-profile" aria-label={`${name} profile summary`}>
           <div className="site-about-profile-identity">
             {identity.portrait
-              ? <MediaImage src={identity.portrait} alt={name} width={64} height={64} className="site-about-profile-image" />
+              ? <MediaImage src={identity.portrait} alt={name} width={64} height={64} sizes="64px" className="site-about-profile-image" />
               : <span className="site-about-profile-mark" aria-hidden="true">{identity.mark}</span>}
             <div className="site-about-profile-name"><strong>{name}</strong><span>{profile.headline}</span><small><i aria-hidden="true" />{profile.statusBadge}</small></div>
           </div>
@@ -36,7 +36,7 @@ export function AboutIntro({ site, profile, journey }: { site: SiteSettings; pro
             <div><dt>Focus</dt><dd>Backend &amp; APIs</dd></div>
             <div><dt>Primary stack</dt><dd>{primaryStack || "Full-stack JavaScript"}</dd></div>
             <div><dt>Experience</dt><dd>{latestRole?.period || "Software development"}</dd></div>
-            <div><dt>Location</dt><dd><MapPin size={14} aria-hidden="true" />{identity.location || "Dhaka, Bangladesh"}</dd></div>
+            <div><dt>Location</dt><dd><MapPin size={14} aria-hidden="true" />{identity.location || "Mirpur, Dhaka, Bangladesh"}{identity.timezone ? ` · ${identity.timezone}` : ""}</dd></div>
           </dl>
         </aside>
       </div>

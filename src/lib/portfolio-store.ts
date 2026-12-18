@@ -68,7 +68,7 @@ const path = join(localDataDirectory, "portfolio.json");
 
 function initialData(): PortfolioData {
   return {
-    journey: defaultJourney.map((entry) => ({ details: null, credentialId: null, verifyUrl: null, ...entry })),
+    journey: defaultJourney.map((entry) => ({ credentialId: null, verifyUrl: null, ...entry })),
     projects: defaultProjects.map((project) => ({ ...project })),
     profile: { ...defaultProfile },
     secretVault: null,

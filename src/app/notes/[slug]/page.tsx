@@ -14,12 +14,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function NotePage({ params }: Props) {
-  const [{ slug }, { notes, site, homeOrder }] = await Promise.all([params, getPortfolioContent()]);
+  const [{ slug }, { notes, site, profile, homeOrder }] = await Promise.all([params, getPortfolioContent()]);
   const note = notes.find((item) => item.slug === slug);
   if (!note) notFound();
 
   return (
-    <SiteFrame site={site} order={homeOrder}>
+    <SiteFrame site={site} profile={profile} order={homeOrder}>
       <article className="site-container site-section site-article">
         <Link href="/notes" className="site-text-link"><ArrowLeft size={18} aria-hidden="true" />{site.sections.notesLink}</Link>
         <header>

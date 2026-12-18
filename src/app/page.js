@@ -35,11 +35,11 @@ export default async function Home() {
         <NoteList notes={notes} />
       </section>,
     vault: <div className="site-vault-area"><FutureVault heading={headings.vaultHeading} intro={headings.vaultIntro} button={headings.vaultButton} /></div>,
-    contact: <ContactSection resumeUrl={profile.resumeUrl} />,
+    contact: <ContactSection resumeUrl={profile.resumeUrl} site={site} />,
   };
 
   return (
-    <SiteFrame site={site} order={homepageOrder}>
+    <SiteFrame site={site} profile={profile} order={homepageOrder}>
       <PortfolioHero profile={profile} site={site} highlights={highlights} order={homepageOrder} />
       {homepageOrder.map((section) => <Fragment key={section}>{sections[section]}</Fragment>)}
     </SiteFrame>

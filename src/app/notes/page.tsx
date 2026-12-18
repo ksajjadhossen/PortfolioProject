@@ -9,9 +9,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function NotesPage() {
-  const { notes, site, homeOrder } = await getPortfolioContent();
+  const { notes, site, profile, homeOrder } = await getPortfolioContent();
   return (
-    <SiteFrame site={site} order={homeOrder}>
+    <SiteFrame site={site} profile={profile} order={homeOrder}>
       <section className="site-container site-section site-index" aria-labelledby="notes-title">
         <h1 id="notes-title" className="site-display">{site.pages.notesHeading}</h1>
         {site.pages.notesIntro && <p className="site-intro">{site.pages.notesIntro}</p>}

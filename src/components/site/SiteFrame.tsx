@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
 import { cookies } from "next/headers";
 import Link from "next/link";
-import { Github as GitHub, Linkedin as LinkedIn, Mail, ArrowUpRight as ExternalLink } from "@deemlol/next-icons";
+import { Mail } from "@deemlol/next-icons";
+import type { Profile } from "@/lib/portfolio-store";
 import type { HomeSection, SiteSettings } from "@/lib/site-settings";
 import { SiteHeader } from "./SiteHeader";
-import { MediaImage } from "./MediaImage";
+import { SiteMark } from "./SiteMark";
+import { SocialLinks } from "./SocialLinks";
 
-export async function SiteFrame({ children, site, order }: { children: ReactNode; site: SiteSettings; order: HomeSection[] }) {
+export async function SiteFrame({ children, site, profile, order }: { children: ReactNode; site: SiteSettings; profile: Profile; order: HomeSection[] }) {
   const preference = (await cookies()).get("portfolio-theme")?.value;
   const theme = preference === "light" || preference === "dark" ? preference : site.appearance.theme;
   const { identity } = site;
@@ -22,13 +24,13 @@ export async function SiteFrame({ children, site, order }: { children: ReactNode
           <div className="site-footer-row">
             <div className="site-footer-brand">
               <Link href="/" className="site-footer-identity">
-                <span className="site-mark" aria-hidden="true">{identity.logo ? <MediaImage src={identity.logo} alt="" width={36} height={36} /> : identity.mark}</span>
-                <span className="site-footer-name"><strong>{name}</strong><small>SOFTWARE DEVELOPER</small></span>
+                <SiteMark identity={identity} />
+                <span className="site-footer-name"><strong>{name}</strong><small>{profile.headline.toUpperCase()}</small></span>
               </Link>
-              <p>Backend development and API integration, with frontend craft on the side.</p>
+              <p>{site.pages.footerText}</p>
               <div className="site-footer-availability">
                 <span className="site-footer-availability-pill"><i aria-hidden="true" />AVAILABLE FOR OPPORTUNITIES</span>
-                <span>{identity.location || "Dhaka, Bangladesh"}</span>
+                <span>{identity.location || "Mirpur, Dhaka, Bangladesh"}</span>
               </div>
             </div>
             <nav aria-label="Explore">
@@ -51,16 +53,12 @@ export async function SiteFrame({ children, site, order }: { children: ReactNode
             </nav>
             <nav aria-label="Connect">
               <h2 className="site-label">Connect</h2>
-              {identity.linkedin && <a href={identity.linkedin} target="_blank" rel="noopener noreferrer"><LinkedIn size={16} aria-hidden="true" />LinkedIn</a>}
-              {identity.github && <a href={identity.github} target="_blank" rel="noopener noreferrer"><GitHub size={16} aria-hidden="true" />GitHub</a>}
-              {identity.x && <a href={identity.x} target="_blank" rel="noopener noreferrer"><ExternalLink size={14} aria-hidden="true" />X (Twitter)</a>}
-              {identity.devto && <a href={identity.devto} target="_blank" rel="noopener noreferrer"><ExternalLink size={14} aria-hidden="true" />Dev.to</a>}
-              {identity.email && <a href={`mailto:${identity.email}`}><Mail size={16} aria-hidden="true" />Email</a>}
+              <SocialLinks identity={identity} variant="footer" />
             </nav>
           </div>
           <div className="site-footer-meta">
             <p>{"©"} {new Date().getFullYear()} KSAJJADHOSSEN — ARCHITECTED WITH PRECISION</p>
-            <div className="site-footer-meta-right"><span>PRIVACY POLICY</span><span>DHAKA (UTC+6) <i aria-hidden="true">•</i> PRODUCTION READY</span></div>
+            <div className="site-footer-meta-right"><span>PRIVACY POLICY</span><span>{identity.location || "Mirpur, Dhaka, Bangladesh"} ({identity.timezone || "UTC+6"}) <i aria-hidden="true">•</i> PRODUCTION READY</span></div>
           </div>
           <div className="site-footer-watermark-wrap">
             <svg className="site-footer-watermark w-full h-auto block select-none pointer-events-none" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">

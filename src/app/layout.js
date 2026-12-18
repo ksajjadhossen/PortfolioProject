@@ -34,7 +34,7 @@ export async function generateMetadata() {
   const { identity, pages } = content?.site ?? settingsFor();
   const name = `${identity.firstName} ${identity.lastName}`;
   return {
-    title: { default: pages.seoTitle || `${name} | ${content?.profile.headline ?? "Software Developer"}`, template: `%s | ${name}` },
+    title: { default: pages.seoTitle || `${name} | ${content?.profile.headline ?? "Software Developer (Intern)"}`, template: `%s | ${name}` },
     description: pages.seoDescription,
   };
 }
