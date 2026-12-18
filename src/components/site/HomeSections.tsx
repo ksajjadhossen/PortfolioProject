@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight, Braces, Check, Database, ExternalLink, GitBranch, LayoutPanelLeft, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Braces, Check, Database, ExternalLink, GitBranch, LayoutPanelLeft, Mail, MapPin } from "lucide-react";
 import type { Journey, Profile } from "@/lib/portfolio-store";
 import type { Highlight, HomeSection, Service, SiteSettings } from "@/lib/site-settings";
-import { ContactForm } from "./ContactForm";
 import { MediaImage } from "./MediaImage";
 
 function splitTools(value: string) {
@@ -131,11 +130,14 @@ export function SkillsSection({ headings }: { headings: SiteSettings["sections"]
   </section>;
 }
 
-export function JourneySection({ entries, headings }: { entries: Journey[]; headings: SiteSettings["sections"] }) {
+export function JourneySection({ entries, headings, standalone = false }: { entries: Journey[]; headings: SiteSettings["sections"]; standalone?: boolean }) {
   return (
-    <section id="Education" className="site-container site-section site-split" aria-labelledby="journey-heading">
+    <section id="About" className="site-container site-section site-split" aria-labelledby="journey-heading">
       <div>
-        <SectionHeading id="journey-heading" label={headings.journeyLabel} title={headings.journeyHeading} />
+        {headings.journeyLabel && <p className="site-label site-section-label">{headings.journeyLabel}</p>}
+        {standalone
+          ? <h1 id="journey-heading" className="site-heading">{headings.journeyHeading}</h1>
+          : <h2 id="journey-heading" className="site-heading">{headings.journeyHeading}</h2>}
         {headings.aboutBio && <p className="site-about-copy">{headings.aboutBio}</p>}
       </div>
       {entries.length ? <ol className="site-journey">
@@ -158,21 +160,30 @@ export function JourneySection({ entries, headings }: { entries: Journey[]; head
   );
 }
 
-export function ContactSection({ site }: { site: SiteSettings }) {
-  const { contact, identity } = site;
+export function ContactSection({ resumeUrl }: { resumeUrl: string | null }) {
+  const email = "ksajjadhossen07@gmail.com";
   return (
-    <section id="Contact" className="site-contact site-section" aria-labelledby="contact-heading">
-      <div className="site-container site-contact-layout">
-        <div className="site-contact-copy">
-          <SectionHeading id="contact-heading" label={contact.label} title={contact.heading} accent={contact.headingAccent} />
-          {contact.intro && <p>{contact.intro}</p>}
-          <div className="site-contact-links">
-            {identity.location && <span><MapPin size={17} aria-hidden="true" />{identity.location}</span>}
-            {identity.email && <a href={`mailto:${identity.email}`} className="site-text-link"><Mail size={17} aria-hidden="true" />{identity.email}</a>}
-            {identity.phone && <a href={`tel:${identity.phone.replace(/[^+\d]/g, "")}`} className="site-text-link"><Phone size={17} aria-hidden="true" />{identity.phone}</a>}
+    <section id="Contact" className="site-container site-section" aria-labelledby="contact-heading">
+      <div className="site-conversation-card">
+        <div className="site-conversation-layout">
+          <div className="site-conversation-copy">
+            <p className="site-label site-conversation-eyebrow"><span aria-hidden="true">•</span> START A CONVERSATION</p>
+            <h2 id="contact-heading" className="site-heading site-conversation-heading">
+              <span>Have a system</span>
+              <span>worth <em>architecting?</em></span>
+            </h2>
+            <p className="site-conversation-description">Whether you are hiring for a Software Developer role, need a scalable full-stack web app, or want a clean WordPress/Elementor build, my inbox is open.</p>
+            <div className="site-conversation-meta">
+              <span><MapPin size={15} aria-hidden="true" />Dhaka, Bangladesh <span aria-hidden="true">•</span> UTC+6</span>
+              <a href={`mailto:${email}`}><Mail size={15} aria-hidden="true" />{email}</a>
+            </div>
+          </div>
+          <div className="site-conversation-actions" role="group" aria-label="Contact options">
+            <a className="site-conversation-button is-primary" href={`mailto:${email}?subject=${encodeURIComponent("Schedule a meeting")}`}>SCHEDULE A MEETING</a>
+            <a className="site-conversation-button" href={`mailto:${email}?subject=${encodeURIComponent("Project inquiry")}`}>SEND INQUIRY</a>
+            {resumeUrl && <a className="site-conversation-button" href={resumeUrl} target="_blank" rel="noopener noreferrer">RESUME <ArrowUpRight size={14} aria-hidden="true" /></a>}
           </div>
         </div>
-        <ContactForm content={contact} />
       </div>
     </section>
   );

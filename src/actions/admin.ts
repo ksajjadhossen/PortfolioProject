@@ -269,11 +269,23 @@ export async function saveNote(previousSlug: string | null, _previous: AdminResu
       return { heading: heading.slice(2).trim(), text: text.join("\n").trim() };
     });
     if (sections.some(({ heading, text }) => heading.length > 160 || !text)) throw new FormError("Provide text for each article section and keep headings under 161 characters.");
+    const publishedAt = readText(form, "publishedAt", "Published date", 10);
+    if (publishedAt && (!/^\d{4}-\d{2}-\d{2}$/.test(publishedAt) || Number.isNaN(Date.parse(`${publishedAt}T00:00:00Z`)))) {
+      throw new FormError("Enter a valid publication date.");
+    }
+    const readMinutesValue = readText(form, "readMinutes", "Read time", 3);
+    const readMinutes = readMinutesValue ? Number(readMinutesValue) : undefined;
+    if (readMinutes !== undefined && (!Number.isInteger(readMinutes) || readMinutes < 1 || readMinutes > 120)) throw new FormError("Read time must be between 1 and 120 minutes.");
+    const tags = [...new Set(readText(form, "tags", "Tags", 400).split(",").map((tag) => tag.trim().replace(/^#+/, "")).filter(Boolean))];
+    if (tags.some((tag) => tag.length > 40)) throw new FormError("Keep each tag under 41 characters.");
     const note = {
       slug,
       title: readText(form, "title", "Note title", 150, true),
       topic: readText(form, "topic", "Topic", 80, true),
       description: readText(form, "description", "Summary", 500, true),
+      publishedAt: publishedAt || undefined,
+      readMinutes,
+      tags,
       sections,
     };
     await updatePortfolio((data) => {

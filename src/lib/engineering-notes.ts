@@ -1,4 +1,15 @@
-export const notes = [
+export type EngineeringNote = {
+  slug: string;
+  topic: string;
+  title: string;
+  description: string;
+  publishedAt?: string;
+  readMinutes?: number;
+  tags?: string[];
+  sections: { heading: string; text: string }[];
+};
+
+export const notes: EngineeringNote[] = [
   {
     slug: "undo-history-for-a-kanban-board",
     topic: "State management",
@@ -22,5 +33,3 @@ export const notes = [
     ],
   },
 ];
-
-export type EngineeringNote = typeof notes[number];

@@ -29,7 +29,7 @@ export async function SiteFrame({ children, site, order }: { children: ReactNode
             <nav aria-label="Explore">
               <h2 className="site-label">Explore</h2>
               <Link href="/">Home</Link>
-              {order.includes("journey") && site.navigation.about && <Link href="/#Education">{site.navigation.about}</Link>}
+              {site.navigation.about && <Link href="/about">{site.navigation.about}</Link>}
               {order.includes("services") && site.navigation.services && <Link href="/#Services">{site.navigation.services}</Link>}
             </nav>
             <nav aria-label="Work">

@@ -21,7 +21,7 @@ export function SiteHeader({ site, order, initialTheme }: { site: SiteSettings; 
   const name = `${identity.firstName} ${identity.lastName}`;
   const contactHref = order.includes("contact") ? "/#Contact" : identity.email ? `mailto:${identity.email}` : "";
   const links = [
-    { label: order.includes("journey") ? navigation.about : "", href: "/#Education", page: null },
+    { label: navigation.about, href: "/about", page: "/about" },
     { label: navigation.work, href: pathname === "/" && order.includes("work") ? "/#Projects" : "/projects", page: "/projects" },
     { label: order.includes("services") ? navigation.services : "", href: "/#Services", page: null },
     { label: navigation.notes, href: "/notes", page: "/notes" },

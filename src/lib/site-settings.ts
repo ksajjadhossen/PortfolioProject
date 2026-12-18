@@ -139,7 +139,7 @@ export const homeSections = {
 };
 
 export type HomeSection = keyof typeof homeSections;
-export const editableHomeSections = Object.keys(homeSections) as HomeSection[];
+export const editableHomeSections = (Object.keys(homeSections) as HomeSection[]).filter((section) => section !== "journey");
 export const defaultHomeOrder = editableHomeSections.filter((section) => section !== "vault");
 
 export type Highlight = { value: string; label: string; detail: string };

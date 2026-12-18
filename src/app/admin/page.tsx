@@ -74,7 +74,7 @@ export default async function AdminPage() {
             <a href="#portrait" className="hover:text-white">Portfolio photo</a>
             <a href="#website" className="hover:text-white">Website settings</a>
             <a href="#home-layout" className="hover:text-white">Homepage layout</a>
-            <a href="#journey" className="hover:text-white">Journey</a>
+            <a href="#journey" className="hover:text-white">About page content</a>
             <a href="#projects" className="hover:text-white">Projects</a>
             <a href="#profile" className="hover:text-white">Profile</a>
             <a href="#services-editor" className="hover:text-white">Services</a>
@@ -85,7 +85,7 @@ export default async function AdminPage() {
           <div className="grid items-start gap-5 lg:grid-cols-2">
             <PortraitEditor portrait={content.site.identity.portrait} />
             <SiteSettingsEditor site={content.site} />
-            <HomeDisplayEditor order={content.homeOrder} highlights={content.highlights} />
+            <HomeDisplayEditor order={content.homeOrder.filter((section) => section !== "journey")} highlights={content.highlights} />
             <ProfileEditor profile={content.profile} />
             <JourneyEditor entries={content.journey} />
             <ProjectsEditor projects={content.projects} />

@@ -109,6 +109,11 @@ function NoteForm({ note }: { note?: EngineeringNote }) {
       <Field label="Page slug" name="slug" defaultValue={note?.slug} placeholder="example-note" maxLength={100} required />
       <Field label="Topic" name="topic" defaultValue={note?.topic} maxLength={80} required />
       <Area label="Summary" name="description" defaultValue={note?.description} maxLength={500} rows={2} required />
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Field label="Published date" name="publishedAt" type="date" defaultValue={note?.publishedAt ?? ""} />
+        <Field label="Read time (minutes)" name="readMinutes" type="number" min={1} max={120} defaultValue={note?.readMinutes ?? ""} placeholder="Auto" />
+        <Field label="Tags (comma separated)" name="tags" defaultValue={note?.tags?.join(", ") ?? ""} maxLength={400} placeholder="TypeScript, APIs" />
+      </div>
       <Area label="Article" name="body" defaultValue={body} maxLength={16000} rows={9} required />
       <p className="text-xs text-neutral-400">Start a line with # and a space to add a section heading.</p>
     </AdminForm>
