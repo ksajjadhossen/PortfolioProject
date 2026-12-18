@@ -152,7 +152,7 @@ function traceIsoline(context: CanvasRenderingContext2D, values: Float32Array, c
 
 type PointerMotion = { x: number; y: number; targetX: number; targetY: number; strength: number; targetStrength: number };
 
-export function EngineeringPhilosophy() {
+export function EngineeringPhilosophy({ variant = "card" }: { variant?: "card" | "about" }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointerRef = useRef<PointerMotion>({ x: 0, y: 0, targetX: 0, targetY: 0, strength: 0, targetStrength: 0 });
@@ -393,6 +393,22 @@ export function EngineeringPhilosophy() {
   const releasePointer = () => {
     pointerRef.current.targetStrength = 0;
   };
+
+  if (variant === "about") {
+    return (
+      <section className="site-container site-section site-about-philosophy" aria-labelledby="philosophy-heading">
+        <div className="site-about-philosophy-heading">
+          <p className="site-label site-section-label">HOW I BUILD</p>
+          <h2 id="philosophy-heading" className="site-heading">Architecture over <em>afterthought.</em></h2>
+        </div>
+        <div className="site-about-principles">
+          <article><span className="site-philosophy-index">01</span><h3>Deterministic</h3><p>Typed contracts and strict validation before data touches persistence.</p></article>
+          <article><span className="site-philosophy-index">02</span><h3>Idempotent</h3><p>Payment retries, webhooks, and background tasks never corrupt application state.</p></article>
+          <article><span className="site-philosophy-index">03</span><h3>Self-documented</h3><p>Clear API specs and clean architecture the team can build upon.</p></article>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="site-container site-section" aria-labelledby="philosophy-heading">

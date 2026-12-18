@@ -138,21 +138,23 @@ export function SkillsSection({ headings }: { headings: SiteSettings["sections"]
 
 export function JourneySection({ entries, headings, standalone = false }: { entries: Journey[]; headings: SiteSettings["sections"]; standalone?: boolean }) {
   return (
-    <section id="About" className="site-container site-section site-split" aria-labelledby="journey-heading">
+    <section id="About" className={`site-container site-section${standalone ? " site-about-journey" : " site-split"}`} aria-labelledby="journey-heading">
       <div>
         {headings.journeyLabel && <p className="site-label site-section-label">{headings.journeyLabel}</p>}
         {standalone
           ? <h1 id="journey-heading" className="site-heading">{headings.journeyHeading}</h1>
           : <h2 id="journey-heading" className="site-heading">{headings.journeyHeading}</h2>}
-        {headings.aboutBio && <p className="site-about-copy">{headings.aboutBio}</p>}
+        {!standalone && headings.aboutBio && <p className="site-about-copy">{headings.aboutBio}</p>}
       </div>
-      {entries.length ? <ol className="site-journey">
+      {entries.length ? <ol className={`site-journey${standalone ? " site-about-experience-list" : ""}`}>
         {entries.map((entry) => (
           <li key={entry.id}>
-            <p className="site-label">{entry.period}</p>
+            {standalone
+              ? <div className="site-about-journey-meta"><p className="site-label">{entry.period}</p><p className="site-organization">{entry.organization}</p></div>
+              : <p className="site-label">{entry.period}</p>}
             <div>
               <h3>{entry.title}</h3>
-              <p className="site-organization">{entry.organization}</p>
+              {!standalone && <p className="site-organization">{entry.organization}</p>}
               <p className="site-journey-copy">{entry.summary}</p>
               {entry.details && <p className="site-journey-copy">{entry.details}</p>}
               {entry.credentialId && <p className="site-muted">Credential ID {entry.credentialId}</p>}
