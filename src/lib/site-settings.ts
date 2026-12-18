@@ -21,6 +21,8 @@ export const siteGroups = {
       phone: { label: "Public phone", initial: "+880 1963-678826", kind: "phone", optional: true },
       github: { label: "GitHub URL", initial: "https://github.com/ksajjadhossen", kind: "url", optional: true },
       linkedin: { label: "LinkedIn URL", initial: "https://www.linkedin.com/in/ksajjadhossen/", kind: "url", optional: true },
+      x: { label: "X (Twitter) URL", initial: "", kind: "url", optional: true },
+      devto: { label: "Dev.to URL", initial: "", kind: "url", optional: true },
       portfolio: { label: "Portfolio URL", initial: "https://ksajjadhossen.vercel.app/", kind: "url", optional: true },
     },
   },
