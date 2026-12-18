@@ -5,8 +5,6 @@ import type { Highlight, HomeSection, Service, SiteSettings } from "@/lib/site-s
 import { ContactForm } from "./ContactForm";
 import { MediaImage } from "./MediaImage";
 
-const icons = { interface: LayoutPanelLeft, code: Braces, database: Database, integration: GitBranch };
-
 function splitTools(value: string) {
   return [...new Set(value.split(",").map((tool) => tool.trim()).filter(Boolean))];
 }
@@ -72,29 +70,31 @@ export function PortfolioHero({ profile, site, highlights, order }: { profile: P
   );
 }
 
-export function Services({ services, site, contactVisible }: { services: Service[]; site: SiteSettings; contactVisible: boolean }) {
-  const { sections, identity } = site;
+export function Services({ services, site }: { services: Service[]; site: SiteSettings }) {
+  const { sections } = site;
   return (
     <section id="Services" className="site-section site-container" aria-labelledby="services-heading">
-      <div className="site-editorial-head">
-        <SectionHeading id="services-heading" label={sections.servicesLabel} title={sections.servicesHeading} accent={sections.servicesAccent} />
-        <div className="site-editorial-aside">
-          {sections.servicesIntro && <p>{sections.servicesIntro}</p>}
-          {sections.servicesLink && (contactVisible || identity.email) && <Link href={contactVisible ? "#Contact" : `mailto:${identity.email}`} className="site-text-link">{sections.servicesLink} <ArrowUpRight size={16} aria-hidden="true" /></Link>}
+      <div className="site-editorial-head site-services-head">
+        <div>
+          {sections.servicesLabel && <p className="site-label site-section-label">{sections.servicesLabel}</p>}
+          <h2 id="services-heading" className="site-heading">{sections.servicesHeading}{sections.servicesAccent && <> <em>{sections.servicesAccent}</em></>}</h2>
         </div>
+        {sections.servicesIntro && <p className="site-editorial-aside">{sections.servicesIntro}</p>}
       </div>
-        <div className="site-services-grid">
-          {services.map(({ id, title, detail, icon, capabilities, tools }) => {
-            const Icon = icons[icon];
-            return <article key={id} className="site-service">
-              <span className="site-service-icon"><Icon size={20} strokeWidth={1.6} aria-hidden="true" /></span>
-              <h3>{title}</h3>
-              <p>{detail}</p>
-              {!!capabilities?.length && <CheckList entries={capabilities} />}
-              {!!tools?.length && <ul className="site-tags">{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>}
-            </article>;
-          })}
-        </div>
+      <div className="site-services-grid">
+        {services.map(({ id, category, title, titleAccent, detail, capabilities, tools }, index) => (
+          <article key={id} className="site-service">
+            <div className="site-service-meta">
+              <span>{category || "CAPABILITY"}</span>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+            </div>
+            <h3>{title}{titleAccent && <> <em>{titleAccent}</em></>}</h3>
+            <p>{detail}</p>
+            {!!capabilities?.length && <CheckList entries={capabilities} />}
+            {!!tools?.length && <ul className="site-tags">{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>}
+          </article>
+        ))}
+      </div>
     </section>
   );
 }

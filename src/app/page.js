@@ -18,7 +18,7 @@ export default async function Home() {
       <FeaturedProjects projects={projects} headings={headings} />
     </>,
     services: <>
-      <Services services={services} site={site} contactVisible={homeOrder.includes("contact")} />
+      <Services services={services} site={site} />
       <SkillsSection headings={headings} />
     </>,
     journey: <JourneySection entries={journey} headings={headings} />,

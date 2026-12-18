@@ -239,7 +239,9 @@ export async function saveService(id: string | null, _previous: AdminResult, for
     if (!icon) throw new FormError("Choose a service icon.");
     const item: Service = {
       id: id ?? randomUUID(),
+      category: readText(form, "category", "Capability category", 40),
       title: readText(form, "title", "Service title", 100, true),
+      titleAccent: readText(form, "titleAccent", "Title accent", 100),
       detail: readText(form, "detail", "Service description", 600, true),
       icon,
       capabilities: readText(form, "capabilities", "Service capabilities", 1600).split(/\r?\n/).map((line) => line.trim()).filter(Boolean),

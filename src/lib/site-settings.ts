@@ -57,10 +57,10 @@ export const siteGroups = {
       featuredHeading: { label: "Featured projects heading", initial: "Applications built" },
       featuredAccent: { label: "Featured projects heading accent", initial: "for everyday use.", optional: true },
       featuredIntro: { label: "Featured projects introduction", initial: "Explore the interfaces, workflows, and technical decisions behind a few of my projects.", kind: "area", optional: true, max: 600 },
-      servicesLabel: { label: "Services label", initial: "Services", optional: true },
-      servicesHeading: { label: "Services heading", initial: "Web development" },
-      servicesAccent: { label: "Services heading accent", initial: "from end to end.", optional: true },
-      servicesIntro: { label: "Services introduction", initial: "I build product interfaces, backend services, and WordPress sites that are easy to use and maintain.", kind: "area", optional: true, max: 600 },
+      servicesLabel: { label: "Services label", initial: "WHAT I DELIVER", optional: true },
+      servicesHeading: { label: "Services heading", initial: "Backend capabilities that scale" },
+      servicesAccent: { label: "Services heading accent", initial: "with your product.", optional: true },
+      servicesIntro: { label: "Services introduction", initial: "I design dependable backend systems, tune data access around real workloads, and ship integrations with clear failure handling.", kind: "area", optional: true, max: 600 },
       servicesLink: { label: "Services contact link", initial: "Discuss a project", optional: true },
       skillsLabel: { label: "Skills label", initial: "Technical stack", optional: true },
       skillsHeading: { label: "Skills heading", initial: "The tools I build with" },
@@ -150,10 +150,10 @@ export function defaultHighlights(): Highlight[] {
 }
 
 export const serviceIcons = ["interface", "code", "database", "integration"] as const;
-export type Service = { id: string; title: string; detail: string; icon: typeof serviceIcons[number]; capabilities?: string[]; tools?: string[] };
+export type Service = { id: string; title: string; titleAccent?: string; category?: string; detail: string; icon: typeof serviceIcons[number]; capabilities?: string[]; tools?: string[] };
 export const defaultServices: Service[] = [
-  { id: "full-stack", title: "Full-stack applications", detail: "Build a web app with a responsive interface, a data layer, and the workflows that connect them.", icon: "interface", capabilities: ["Responsive pages and reusable components", "Forms, dashboards, and interactive workflows"], tools: ["React", "Next.js", "TypeScript"] },
-  { id: "backend", title: "Backend & APIs", detail: "Build REST endpoints, authentication, and integrations with predictable inputs and responses.", icon: "code", capabilities: ["API design and server-side input validation", "Sign-in and third-party service integrations"], tools: ["Node.js", "TypeScript", "REST"] },
-  { id: "data", title: "Data & dashboards", detail: "Give teams clear ways to manage records and make changes through purpose-built admin tools.", icon: "database", capabilities: ["Data modeling and CRUD workflows", "Admin views and access controls"], tools: ["MongoDB", "Mongoose", "React"] },
-  { id: "wordpress", title: "WordPress & Elementor", detail: "Build editable websites and landing pages that teams can update themselves.", icon: "integration", capabilities: ["Responsive layouts and reusable page sections", "Content setup and site handover"], tools: ["WordPress", "Elementor"] },
+  { id: "backend", category: "BACKEND", title: "API design &", titleAccent: "architecture.", detail: "REST APIs that age well — strict route boundaries, predictable error envelopes, and a shape the frontend can actually trust. I build with Node.js, Express, and TypeScript, and I leave behind documentation your future self will thank you for.", icon: "code", capabilities: ["Express + TypeScript service scaffolds with layered architecture", "Authentication, authorization, and JWT/session flows", "Versioned, consistent error envelopes and response contracts", "OpenAPI / Postman documentation for every shipped endpoint"], tools: ["Node.js", "Express", "TypeScript", "JWT", "REST"] },
+  { id: "data", category: "DATA", title: "Database design", titleAccent: "& modelling.", detail: "Schemas that work hard so the rest of the code doesn't have to. I model MongoDB collections around real access patterns, lean on Mongoose hooks for invariants, and add the indexes that actually move the needle in production.", icon: "database", capabilities: ["MongoDB schema design tuned to your read / write patterns", "Mongoose models, virtuals, and pre/post hooks", "Index strategy and query review for hot paths", "Migration scripts and seed data for safe rollouts"], tools: ["MongoDB", "Mongoose", "Aggregations", "Indexing"] },
+  { id: "integrations", category: "INTEGRATIONS", title: "Third-party", titleAccent: "plumbing.", detail: "The unglamorous middle of the stack — payments, file storage, email, OAuth — wired up properly. I handle webhooks, retries, and idempotency so the integrations stay quiet long after launch.", icon: "integration", capabilities: ["Stripe checkout, subscriptions, and webhook handling", "Cloudinary / S3 media pipelines with signed uploads", "Email and notification flows (transactional, OTP, magic-link)", "OAuth and SSO with sensible session and refresh strategies"], tools: ["Stripe", "Cloudinary", "Resend", "OAuth", "Webhooks"] },
+  { id: "quality", category: "QUALITY", title: "Type-safe", titleAccent: "boundaries.", detail: "I'm a believer in strict validation at the route boundary. Zod schemas guard every input, types flow end-to-end, and the API contract becomes something the team can rely on instead of guess at.", icon: "code", capabilities: ["Zod schemas for every request body, query, and param", "Shared types / contracts between API and clients", "Refactors that tighten existing endpoints without breaking them", "PR-ready code review with notes you can learn from"], tools: ["TypeScript", "Zod", "REST contracts", "Code review"] },
 ];

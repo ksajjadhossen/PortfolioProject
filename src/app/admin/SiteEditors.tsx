@@ -76,7 +76,9 @@ export function HomeDisplayEditor({ order, highlights }: { order: HomeSection[];
 function ServiceForm({ service }: { service?: Service }) {
   return (
     <AdminForm label={service ? "Save service" : "Add service"} action={saveService.bind(null, service?.id ?? null)} resetOnSuccess={!service}>
+      <Field label="Capability category" name="category" defaultValue={service?.category ?? ""} maxLength={40} placeholder="BACKEND" />
       <Field label="Service title" name="title" defaultValue={service?.title} maxLength={100} required />
+      <Field label="Italic title accent" name="titleAccent" defaultValue={service?.titleAccent ?? ""} maxLength={100} placeholder="architecture." />
       <Area label="Service description" name="detail" defaultValue={service?.detail} maxLength={600} rows={3} required />
       <Area label="Capabilities (one per line)" name="capabilities" defaultValue={service?.capabilities?.join("\n")} maxLength={1600} rows={3} />
       <Field label="Technologies (comma separated)" name="tools" defaultValue={service?.tools?.join(", ")} maxLength={2000} />
