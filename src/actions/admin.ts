@@ -104,7 +104,10 @@ export async function saveProject(id: string | null, _previous: AdminResult, for
     const data: Project = {
       id: id ?? randomUUID(),
       title: readText(form, "title", "Title", 160, true),
-      category: readText(form, "category", "Category", 100, true),
+      orderNumber: readText(form, "orderNumber", "Order number", 20),
+      status: readText(form, "status", "Status", 60),
+      category: readText(form, "category", "Category", 100),
+      year: readText(form, "year", "Year", 12),
       description: readText(form, "description", "Description", 5000, true),
       liveUrl: readUrl(form, "liveUrl", "Live URL"),
       githubUrl: readUrl(form, "githubUrl", "GitHub URL"),

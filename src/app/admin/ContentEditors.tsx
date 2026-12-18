@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { deleteJourney, deleteProject, saveGoals, saveJourney, saveProfile, saveProject, saveVaultPin } from "@/actions/admin";
 import type { Journey, Profile, Project } from "@/lib/portfolio-store";
-import { coverTones, mediaFor } from "@/lib/site-content";
+import { coverTones, mediaFor, projectOrderNumber } from "@/lib/site-content";
 import { AdminForm } from "./AdminForm";
 import type { AdminAction } from "./AdminForm";
 import { Area, Field, ImageField, SelectField } from "./EditFields";
@@ -73,13 +73,16 @@ export function JourneyEditor({ entries }: { entries: Journey[] }) {
   );
 }
 
-function ProjectForm({ project }: { project?: Project }) {
+function ProjectForm({ project, orderNumberDefault }: { project?: Project; orderNumberDefault: string }) {
   const cover = mediaFor(project);
   return (
     <AdminForm action={saveProject.bind(null, project?.id ?? null)} label={project ? "Save project" : "Add project"} resetOnSuccess={!project}>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Title" name="title" defaultValue={project?.title} maxLength={160} required />
-        <Field label="Category" name="category" defaultValue={project?.category} maxLength={100} required />
+        <Field label="Order number" name="orderNumber" defaultValue={project?.orderNumber || orderNumberDefault} maxLength={20} placeholder="01" />
+        <Field label="Status" name="status" defaultValue={project?.status ?? (project?.liveUrl ? "Live" : "")} maxLength={60} placeholder="Live, In Progress, Draft, Archived" />
+        <Field label="Category" name="category" defaultValue={project?.category} maxLength={100} placeholder="SaaS, E-commerce, Web App" />
+        <Field label="Year" name="year" defaultValue={project?.year ?? ""} maxLength={12} placeholder="2026" />
         <Field label="Live URL" name="liveUrl" type="url" defaultValue={project?.liveUrl ?? ""} maxLength={2048} />
         <Field label="GitHub URL" name="githubUrl" type="url" defaultValue={project?.githubUrl ?? ""} maxLength={2048} />
       </div>
@@ -99,11 +102,11 @@ function ProjectForm({ project }: { project?: Project }) {
 export function ProjectsEditor({ projects }: { projects: Project[] }) {
   return (
     <Panel id="projects" title="Projects">
-      <RecordEditor title="Add a project"><ProjectForm /></RecordEditor>
+      <RecordEditor title="Add a project"><ProjectForm orderNumberDefault={String(projects.length + 1).padStart(2, "0")} /></RecordEditor>
       <div className="space-y-2">
-        {projects.map((project) => (
-          <RecordEditor key={project.id} title={project.title} description={project.category}>
-            <ProjectForm project={project} />
+        {projects.map((project, index) => (
+          <RecordEditor key={project.id} title={project.title} description={[project.category, project.year].filter(Boolean).join(" · ")}>
+            <ProjectForm project={project} orderNumberDefault={projectOrderNumber(project, index)} />
             <DeleteRecord action={deleteProject.bind(null, project.id)} label="Delete project" />
           </RecordEditor>
         ))}

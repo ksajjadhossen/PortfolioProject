@@ -21,7 +21,10 @@ export type Journey = {
 export type Project = {
   id: string;
   title: string;
+  orderNumber?: string;
+  status?: string;
   category: string;
+  year?: string;
   description: string;
   liveUrl: string | null;
   githubUrl: string | null;

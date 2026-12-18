@@ -32,3 +32,10 @@ export function mediaFor(project?: Project) {
 export function projectUrl(id: string) {
   return `/projects/${encodeURIComponent(id)}`;
 }
+
+export function projectOrderNumber(project: Pick<Project, "id" | "orderNumber">, index: number) {
+  const saved = project.orderNumber?.trim();
+  const legacy = /^(\d+)(?:-|$)/.exec(project.id)?.[1];
+  const value = saved || legacy || String(index + 1);
+  return /^\d+$/.test(value) ? value.padStart(2, "0") : value;
+}

@@ -25,7 +25,10 @@ model Journey {
 model Project {
   id          String   @id @default(cuid())
   title       String
+  orderNumber String   @default("")
+  status      String   @default("")
   category    String
+  year        String   @default("")
   description String
   liveUrl     String?
   githubUrl   String?

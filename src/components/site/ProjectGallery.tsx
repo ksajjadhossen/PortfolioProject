@@ -1,8 +1,24 @@
 import Link from "next/link";
 import { ArrowUpRight, Layers3 } from "lucide-react";
 import type { Project } from "@/lib/portfolio-store";
-import { mediaFor, projectUrl } from "@/lib/site-content";
+import { mediaFor, projectOrderNumber, projectUrl } from "@/lib/site-content";
 import { MediaImage } from "./MediaImage";
+
+export function ProjectMeta({ project, index }: { project: Project; index: number }) {
+  const orderNumber = projectOrderNumber(project, index);
+  const status = project.status?.trim() || (project.liveUrl ? "Live" : "");
+  const category = project.category?.trim() ?? "";
+  const year = project.year?.trim() ?? "";
+  const statusIsLive = status.toLowerCase() === "live";
+
+  return (
+    <div className="site-project-meta">
+      <span className="site-project-meta-order">{orderNumber}</span>
+      {status && <span className={`site-project-meta-status${statusIsLive ? " is-live" : ""}`}><i aria-hidden="true" />{status}</span>}
+      {(category || year) && <span className="site-project-meta-category">{category}{category && year && <span aria-hidden="true"> · </span>}{year}</span>}
+    </div>
+  );
+}
 
 export function ProjectVisual({ project, large = false }: { project: Project; large?: boolean }) {
   const media = mediaFor(project);
@@ -28,12 +44,12 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
 
   return (
     <ul className="site-project-grid">
-      {projects.map((project) => (
+      {projects.map((project, index) => (
         <li key={project.id}>
           <Link className="site-project-card" href={projectUrl(project.id)}>
             <ProjectVisual project={project} />
             <div className="site-project-card-text">
-              <p className="site-label">{project.category}</p>
+              <ProjectMeta project={project} index={index} />
               <h3>{project.title}</h3>
               <p className="site-project-description">{project.description}</p>
               <span className="site-project-arrow" aria-hidden="true"><ArrowUpRight size={21} /></span>
