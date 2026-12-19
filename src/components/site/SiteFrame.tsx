@@ -43,7 +43,7 @@ export async function SiteFrame({ children, site, profile, order }: { children: 
             <nav aria-label="Work">
               <h2 className="site-label">Work</h2>
               <Link href="/projects">Projects</Link>
-              <Link href="/#Projects">Creative</Link>
+              <Link href="/projects">Creative</Link>
               <Link href="/about#About">Achievements</Link>
             </nav>
             <nav aria-label="Resources">

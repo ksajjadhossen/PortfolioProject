@@ -8,10 +8,6 @@
   --foreground: #171717;
 }
 
-html {
-  scroll-behavior: smooth !important;
-}
-
 section,
 div[id] {
   scroll-margin-top: 100px;

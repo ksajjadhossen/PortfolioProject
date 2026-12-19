@@ -22,7 +22,7 @@ export function SiteHeader({ site, order, initialTheme }: { site: SiteSettings; 
   const contactHref = order.includes("contact") ? "/#Contact" : identity.email ? `mailto:${identity.email}` : "";
   const links = [
     { label: navigation.about, href: "/about", page: "/about" },
-    { label: navigation.work, href: pathname === "/" && order.includes("work") ? "/#Projects" : "/projects", page: "/projects" },
+    { label: navigation.work, href: "/projects", page: "/projects" },
     { label: order.includes("services") ? navigation.services : "", href: "/#Services", page: null },
     { label: navigation.notes, href: "/notes", page: "/notes" },
   ].filter(({ label }) => label);
@@ -75,7 +75,13 @@ export function SiteHeader({ site, order, initialTheme }: { site: SiteSettings; 
           <ul className="site-menu" id="site-menu" popover={wide ? undefined : "auto"} ref={menu}>
             {links.map(({ href, label, page }) => (
               <li key={href}>
-                <Link href={href} onClick={close} aria-current={page && (pathname === page || pathname.startsWith(`${page}/`)) ? "page" : undefined}>
+                <Link
+                  href={href}
+                  onClick={close}
+                  aria-current={page === "/projects"
+                    ? pathname === "/projects" || pathname.startsWith("/projects/") ? "page" : undefined
+                    : page && (pathname === page || pathname.startsWith(`${page}/`)) ? "page" : undefined}
+                >
                   {label}
                 </Link>
               </li>

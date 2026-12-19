@@ -23,7 +23,9 @@ export function PortfolioHero({ profile, site, highlights, order }: { profile: P
   const nameAccent = nameParts.pop() ?? identity.firstName;
   const namePrefix = nameParts.join(" ");
   const stack = splitTools(hero.stack);
-  const primaryHref = (hero.primaryLink === "/#Contact" || hero.primaryLink === "#Contact") && !order.includes("contact")
+  const primaryHref = /^(?:\/?#projects|\/?projects(?:[/?#]|$))/i.test(hero.primaryLink)
+    ? "/projects"
+    : (hero.primaryLink === "/#Contact" || hero.primaryLink === "#Contact") && !order.includes("contact")
     ? identity.email ? `mailto:${identity.email}` : ""
     : hero.primaryLink;
   return (

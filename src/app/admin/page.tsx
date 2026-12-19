@@ -74,7 +74,7 @@ export default async function AdminPage() {
             <a href="#website" className="hover:text-white">Website settings</a>
             <a href="#home-layout" className="hover:text-white">Homepage layout</a>
             <a href="#journey" className="hover:text-white">About page content</a>
-            <a href="#projects" className="hover:text-white">Projects</a>
+            <Link href="/projects" className="hover:text-white">Projects</Link>
             <a href="#profile" className="hover:text-white">Profile</a>
             <a href="#services-editor" className="hover:text-white">Services</a>
             <a href="#notes-editor" className="hover:text-white">Notes</a>
